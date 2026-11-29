@@ -1,0 +1,62 @@
+# Roadmap
+
+Each phase ships as a minor version, has exit criteria, and feeds the research track. Dates are targets, not promises. Status: ✅ done · 🔨 in progress · ⏳ next · 💭 later.
+
+## Phase 1: Foundation · v0.1 ✅ (2026-11-29)
+**Goal:** a usable, portable kit and a written-down memory design.
+- [x] 20 skills in `.agents/skills/`, with a `.claude/skills` symlink
+- [x] Memory Model spec v0.1 + `recall` / `remember` / `consolidate`
+- [x] Installer for 10 agents; per-agent docs with sources
+- [x] Research scaffold: RQs, 15 verified papers, H1–H7, experiment protocol
+- [x] CI: validation, link check, shellcheck, installer smoke test, secret scan
+
+## Phase 2: Memory automation · v0.2 ⏳ (target Jan 2027)
+**Goal:** memory maintains itself with minimal human effort.
+- [ ] Session-end capture: Claude Code `Stop`/`SessionEnd` hook proposes a `remember` episode; equivalents documented for other agents
+- [ ] `memskills` CLI **in TypeScript** (Node 22+, published to npm, runnable via `npx memskills`): `init`, `install`, `sync`, `doctor`, `index` (rebuild INDEX), `lint` (stale `verified:`, missing sources, oversize files)
+- [ ] Weekly `consolidate` as a cloud scheduled task recipe that opens a PR
+- [ ] Verified skill paths for DeepSeek Harness and Prime Agent; installer tested on macOS, Linux and Windows/WSL
+- [ ] Dogfood: use MemSkills on at least 1 real product repo for 4 weeks and log the episodes
+**Exit criteria:** 4 weeks of real use, 20+ episodes, at least 3 promotions merged, zero secrets leaked.
+
+## Phase 3: Measure it · v0.3 💭 (target Mar 2027)
+**Goal:** evidence, not vibes.
+- [ ] Coding-memory task suite (~30 tasks) with memory-sensitive traps: recurring gotchas, conventions, past failed approaches
+- [ ] Harness runner: same tasks × conditions (`none` / `flat` / `mmm`) × at least 3 agents
+- [ ] Run EXP-001 (layered vs flat), EXP-002 (repeat mistakes), EXP-003 (size budget), EXP-005 (cross-agent transfer)
+- [ ] Publish results in `research/experiments/` plus a short write-up
+**Exit criteria:** H1, H2 and H5 marked supported, rejected or revised, with data.
+
+## Phase 4: Memory everywhere · v0.4 💭
+**Goal:** any MCP-capable agent can query memory, not just read files.
+- [ ] `memskills-mcp`: tools `memory_search`, `memory_read`, `memory_propose` (writes go through a PR or branch)
+- [ ] Recall backends: grep → SQLite FTS5 → optional embeddings; EXP-004 decides the defaults
+- [ ] Conflict handling when agents write contradictory memories
+
+## Phase 5: Self-improving · v0.5 💭
+**Goal:** skills and rules get better automatically, safely.
+- [ ] Eval-gated promotion: a proposed rule or skill must not regress the task suite
+- [ ] Reflective optimisation of skill text against evals (see P11 GEPA, P10 ACE)
+- [ ] EXP-007: gated vs ungated promotion over 4 weeks
+- [ ] Defences against memory poisoning (prompt injection written into memory)
+
+## Phase 6: Orchestration research · v0.6 💭
+- [ ] EXP-006: model-team routing (plan high / delegate medium / advisor) vs a single model
+- [ ] Cross-agent handoff: start in one harness, continue in another using memory alone
+
+## Phase 7: Stable · v1.0 💭
+- [ ] Memory Spec v1.0 (frozen format and versioning policy)
+- [ ] Packages: Claude Code plugin, Codex plugin, `npx skills` / Hermes hub listing
+- [ ] Technical report (arXiv-style) with results across at least 3 harnesses
+
+---
+
+## Focus right now (owner checklist)
+1. ✍️ Rewrite the **Why MemSkills** section of the README in your own words.
+2. 🧪 Install MemSkills into **one real product repo** and use `recall` → work → `remember` daily for 2 weeks.
+3. 📚 Send papers as you find them. Each one gets an ID, a note, and a link to a hypothesis.
+4. 🔍 If you use DeepSeek Harness or Prime Agent, report the skills folder that actually loads.
+5. ✅ ~~Decide the CLI language~~ → **TypeScript** (decided 2026-11-29).
+
+## How this roadmap changes
+Edited through PRs only; every change is noted in [CHANGELOG.md](CHANGELOG.md). Research results can and should reorder the phases.

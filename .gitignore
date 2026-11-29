@@ -1,0 +1,28 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Personal Claude Code config (not for the team)
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/agent-memory-local/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Build / deps
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+.venv/
+coverage/
+.ruff_cache/

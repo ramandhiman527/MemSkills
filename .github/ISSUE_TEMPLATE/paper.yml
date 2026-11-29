@@ -1,0 +1,25 @@
+name: Paper
+description: Suggest a research paper for the MemSkills research track
+title: "[paper] <title>"
+labels: [research, paper]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link (arXiv, DOI or PDF)
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options: [MEM (memory architecture), ORC (orchestration), SELF (self-improving loops), EVAL (evaluation)]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters for MemSkills
+      description: Which design, hypothesis or experiment could it change?
+    validations:
+      required: true
