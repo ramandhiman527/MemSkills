@@ -1,0 +1,21 @@
+name: Experiment proposal
+description: Propose an experiment for the research track
+title: "[exp] <question>"
+labels: [research, experiment]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question and hypothesis (link H# from research/hypotheses.md if one applies)
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design (conditions, agents, tasks, metrics, repetitions)
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What result would change MemSkills, and how?

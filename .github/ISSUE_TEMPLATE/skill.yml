@@ -1,0 +1,21 @@
+name: Skill request or bug
+description: Propose a new skill or report a skill that misbehaves
+title: "[skill] <name>"
+labels: [skill]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Skill name (verb-noun)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: When should it be used, and what should it do? (or, for a bug, what happened vs what you expected)
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent(s) you tested with

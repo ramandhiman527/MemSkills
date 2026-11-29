@@ -1,0 +1,49 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate skills, agents, links, memory
+        run: python3 scripts/validate.py
+
+      - name: Shell syntax + shellcheck
+        run: |
+          bash -n install.sh scripts/doctor.sh .claude/hooks/format.sh
+          shellcheck -S warning install.sh scripts/doctor.sh .claude/hooks/format.sh
+
+      - name: Installer smoke test (all agents)
+        run: |
+          mkdir -p /tmp/proj && git -C /tmp/proj init -q
+          ./install.sh --project /tmp/proj --agents all
+          test -L /tmp/proj/.claude/skills
+          test -f /tmp/proj/.agents/skills/recall/SKILL.md
+          test -f /tmp/proj/memory/INDEX.md
+          test -f /tmp/proj/.gemini/settings.json
+          test -f /tmp/proj/.agents/rules/memskills.md
+          test ! -e /tmp/proj/.agents/skills/add-paper
+          ./install.sh --project /tmp/proj --agents all | grep -q "skip"
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

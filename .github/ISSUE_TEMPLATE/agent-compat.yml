@@ -1,0 +1,33 @@
+name: Agent compatibility report
+description: Tell us what loads (or doesn't) in a specific coding agent
+title: "[compat] <agent> <version>"
+labels: [compatibility]
+body:
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, OpenAI Codex, Gemini CLI, Antigravity, Cursor, Kimi Code CLI, OpenCode, Hermes Agent, DeepSeek Harness, Prime Agent, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Agent version and OS
+    validations:
+      required: true
+  - type: checkboxes
+    id: loaded
+    attributes:
+      label: What loaded
+      options:
+        - label: AGENTS.md rules
+        - label: Skills from .agents/skills/
+        - label: Skills from another path (say which below)
+        - label: memory/INDEX.md was read when asked
+  - type: textarea
+    id: details
+    attributes:
+      label: Details (exact paths, commands, errors)
+    validations:
+      required: true

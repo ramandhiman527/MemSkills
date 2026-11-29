@@ -1,55 +1,34 @@
-# Make it public on GitHub
+# Publishing your repos safely
 
-How to publish this kit, and your product and startup repos, without leaking anything.
+MemSkills itself is public. Use this guide when you add MemSkills to your **product and startup repos** and decide which of them to make public.
 
 ## 1. Decide what goes public
 | Repo | Public? |
 |---|---|
-| This kit (skills, agents, docs) | Yes. It's your public "how I build" portfolio. |
-| Open-source tools, SDKs, demos, landing pages | Yes |
-| Core product with paying customers, internal infra | Usually private. Publish a public `<product>-docs` or `<product>-examples` repo instead. |
+| Tools, SDKs, demos, landing pages, research | Yes |
+| Core product with customers, internal infra | Usually private. Publish a `<product>-docs` or `<product>-examples` repo instead. |
 
-Making a private repo public exposes **its entire git history**, including secrets that were committed and deleted later.
+Remember: **`memory/` and `notes/` are committed.** In a public repo, every episode and fact is public. Keep customer names, internal URLs and incident details out, or keep that repo private.
 
-## 2. Pre-publish checklist (run in each repo)
+Making a private repo public exposes **its entire git history**.
+
+## 2. Pre-publish checklist
 ```bash
-# scan the whole history for secrets
-brew install gitleaks        # or download a release binary
-gitleaks git -v .            # older gitleaks versions: gitleaks detect -v
-
-# make sure ignored files are really ignored
+gitleaks git -v .            # scan the full history (older versions: gitleaks detect -v)
 git ls-files | grep -Ei '\.env|secret|\.pem|\.key|settings\.local|CLAUDE\.local' && echo "REMOVE THESE"
+grep -rniE 'password|api[_-]?key|token' memory notes | head   # eyeball the memory folders
 ```
-- [ ] gitleaks finds nothing. If it finds a secret: **rotate the key first**, then rewrite history (`git filter-repo`) or publish a fresh repo without the history.
-- [ ] `notes/` and `docs/` contain no customer data, internal URLs or private Slack quotes
-- [ ] `AGENTS.md` placeholders are filled in, or clearly marked as a template
-- [ ] `LICENSE` has your name (MIT is included; pick another at choosealicense.com if you prefer)
-- [ ] README explains what it is in its first 3 lines
+- [ ] gitleaks is clean. If it finds a secret: **rotate the key first**, then rewrite history (`git filter-repo`) or publish a fresh repo.
+- [ ] `memory/` and `notes/` contain no customer data or internal-only detail
+- [ ] LICENSE and README are in place
 
-## 3. Publish
-
-**New repo from this folder:**
-```bash
-cd ~/agentic-build-kit
-git init -b main && git add . && git commit -m "Initial commit: agentic build kit"
-gh repo create agentic-build-kit --public --source=. --push \
-  --description "Claude Code skills, subagents and loops for building products with AI"
-gh repo edit --add-topic claude-code,ai-agents,agent-skills,mcp,developer-tools
-```
-
-**Flip an existing private repo:**
+## 3. Flip visibility
 ```bash
 gh repo edit <owner>/<repo> --visibility public --accept-visibility-change-consequences
 ```
 
 ## 4. After it's public
-- **Protect main:** Settings → Branches → require a PR and passing checks. Agents should open PRs, never push to `main`.
-- **Turn on** secret scanning and push protection (Settings → Code security).
-- Add `SECURITY.md` with a contact for vulnerability reports.
-- Pin the repo on your GitHub profile. Add a profile README (a repo named after your username) linking your products and this kit.
-- For each startup repo: a demo GIF or screenshot in the README, a live link, and a "Built with" section that links this kit.
-
-## 5. Keep it maintained
-- Tag releases (`gh release create v0.1.0 --generate-notes`) so people can pin a version.
-- When you write a new skill in a product repo and it's generic, copy it back here.
-- A cloud scheduled task can keep it fresh: `/schedule every Sunday 10:07am, check the Claude Code changelog for changes to skills, subagents or hooks and open a PR updating docs/ if anything here is out of date`.
+- **Branch protection on `main`:** require a PR and the `validate` check. Agents open PRs; they never push to `main`.
+- Turn on **secret scanning and push protection** (Settings → Code security).
+- Add topics: `gh repo edit --add-topic claude-code,codex,gemini-cli,agent-skills,agent-memory,ai-agents`
+- Tag releases: `gh release create v0.1.0 --generate-notes`
