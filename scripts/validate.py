@@ -2,7 +2,8 @@
 """MemSkills repo validator. Run before every commit; CI runs it on every PR.
 
 Checks:
-  1. Every skill in .agents/skills/<dir>/SKILL.md has valid frontmatter:
+  1. Every skill in .agents/skills/<dir>/SKILL.md, and in each pack's
+     templates/packs/<pack>/.agents/skills/<dir>/SKILL.md, has valid frontmatter:
      name == dir, kebab-case, description present and <= 1024 chars (portable limit).
   2. Dynamic `!` command lines in skills include a fallback (`||`) so they can't abort the skill.
   3. Every subagent in .claude/agents/*.md has name, description and model.
@@ -10,11 +11,16 @@ Checks:
   5. Every skill appears in the README skill table; no stale skills in the README.
   6. JSON files parse.
   7. Relative markdown links point to files that exist.
-  8. Memory files (memory/knowledge, memory/episodes) have type/summary/verified frontmatter.
+  8. This repo's memory passes the memory lint (templates/project/memory/lint.py, the same
+     checker MemSkills installs into projects): frontmatter, dates, INDEX map and Stats,
+     episode format, [check: ...] facts, notes/ working, session and prospective memory.
+  9. The project template itself passes the memory lint with no errors.
 Exit code 1 if any check fails. Standard library only (PyYAML used if available).
 """
+
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import re
@@ -22,80 +28,49 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+TEMPLATE = ROOT / "templates" / "project"
 errors: list[str] = []
 warnings: list[str] = []
+
+
+def load_lint():
+    spec = importlib.util.spec_from_file_location("memlint", TEMPLATE / "memory" / "lint.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    return mod
+
+
+memlint = load_lint()
 
 
 def err(msg: str) -> None:
     errors.append(msg)
 
 
-def parse_frontmatter(text: str, where: str) -> dict:
-    if not text.startswith("---\n"):
-        err(f"{where}: missing frontmatter (file must start with ---)")
-        return {}
-    try:
-        block = text.split("---\n", 2)[1]
-    except IndexError:
-        err(f"{where}: unterminated frontmatter")
-        return {}
-    try:
-        import yaml  # type: ignore
-
-        data = yaml.safe_load(block) or {}
-        return data if isinstance(data, dict) else {}
-    except ImportError:
-        data = {}
-        for line in block.splitlines():
-            m = re.match(r"^([A-Za-z_-]+):\s*(.*)$", line)
-            if m:
-                data[m.group(1)] = m.group(2).strip().strip('"')
-        return data
-    except Exception as e:  # noqa: BLE001
-        err(f"{where}: invalid YAML frontmatter: {e}")
-        return {}
+def absorb(report) -> None:
+    errors.extend(report.errors)
+    warnings.extend(report.warnings)
 
 
-KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-
-
-def check_skills() -> list[str]:
-    names = []
-    sdir = ROOT / ".agents" / "skills"
+def check_skills(sdir: Path) -> list[str]:
     if not sdir.is_dir():
-        err(".agents/skills/ not found")
-        return names
-    for d in sorted(p for p in sdir.iterdir() if p.is_dir()):
-        f = d / "SKILL.md"
-        rel = f.relative_to(ROOT)
-        if not f.exists():
-            err(f"{d.relative_to(ROOT)}: missing SKILL.md")
-            continue
-        text = f.read_text(encoding="utf-8")
-        fm = parse_frontmatter(text, str(rel))
-        name = str(fm.get("name", ""))
-        desc = str(fm.get("description", ""))
-        if name != d.name:
-            err(f"{rel}: name '{name}' must equal folder name '{d.name}'")
-        if not KEBAB.match(d.name):
-            err(f"{rel}: folder name must be kebab-case")
-        if not desc:
-            err(f"{rel}: description is required")
-        elif len(desc) > 1024:
-            err(f"{rel}: description is {len(desc)} chars (max 1024 for portability)")
-        body_lines = text.split("---\n", 2)[-1].count("\n")
-        if body_lines > 150:
-            warnings.append(f"{rel}: body is {body_lines} lines (aim for < 100)")
-        for i, line in enumerate(text.splitlines(), 1):
-            if re.match(r"^\s*!`", line) and "||" not in line and "| tail" not in line:
-                err(f"{rel}:{i}: dynamic !`cmd` without a `|| fallback` can abort the skill")
-        names.append(d.name)
+        err(f"{sdir.relative_to(ROOT)}/ not found")
+        return []
+    r = memlint.Report()
+    names = memlint.check_skills(sdir, ROOT, r)
+    absorb(r)
     return names
+
+
+def pack_skill_dirs() -> list[Path]:
+    return sorted((ROOT / "templates" / "packs").glob("*/.agents/skills"))
 
 
 def check_agents() -> None:
     for f in sorted((ROOT / ".claude" / "agents").glob("*.md")):
-        fm = parse_frontmatter(f.read_text(encoding="utf-8"), str(f.relative_to(ROOT)))
+        r = memlint.Report()
+        fm = memlint.parse_frontmatter(f.read_text(encoding="utf-8"), str(f.relative_to(ROOT)), r)
+        absorb(r)
         for key in ("name", "description", "model"):
             if not fm.get(key):
                 err(f"{f.relative_to(ROOT)}: missing '{key}'")
@@ -109,14 +84,16 @@ def check_symlink() -> None:
         err(f".claude/skills points to {os.readlink(link)}, expected ../.agents/skills")
 
 
-def check_readme(skills: list[str]) -> None:
+def check_readme(skills: list[str], pack_skills: list[str]) -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     listed = set(re.findall(r"^\|\s*`/([a-z0-9-]+)`", readme, flags=re.M))
-    for s in skills:
+    for s in skills + pack_skills:
         if s not in listed:
-            err(f"README.md: skill '{s}' missing from the skills table (row starting with | `/{s}`)")
-    for s in sorted(listed - set(skills)):
-        err(f"README.md: lists '/{s}' but .agents/skills/{s}/ does not exist")
+            err(f"README.md: skill '{s}' missing from the skills table (a row starting | `/{s}`)")
+    for s in sorted(listed - set(skills) - set(pack_skills)):
+        err(f"README.md: lists '/{s}' but no .agents/skills/{s}/ exists, in core or a pack")
+    for s in sorted(set(skills) & set(pack_skills)):
+        err(f"skill '{s}' exists in core and in a pack; the installer would skip one")
 
 
 def check_json() -> None:
@@ -127,9 +104,6 @@ def check_json() -> None:
             json.loads(f.read_text(encoding="utf-8"))
         except Exception as e:  # noqa: BLE001
             err(f"{f.relative_to(ROOT)}: invalid JSON: {e}")
-
-
-LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
 
 def check_links() -> None:
@@ -143,40 +117,40 @@ def check_links() -> None:
                 continue
             if in_code:
                 continue
-            for target in LINK.findall(line):
+            for target in memlint.LINK.findall(line):
                 if re.match(r"^(https?:|mailto:|#)", target) or "<" in target:
                     continue
                 path = target.split("#", 1)[0]
-                if not path:
-                    continue
-                if not (f.parent / path).exists():
+                if path and not (f.parent / path).exists():
                     err(f"{f.relative_to(ROOT)}:{i}: broken link -> {target}")
 
 
 def check_memory() -> None:
-    for sub in ("knowledge", "episodes"):
-        for f in sorted((ROOT / "memory" / sub).glob("*.md")):
-            if f.name == "README.md":
-                continue
-            fm = parse_frontmatter(f.read_text(encoding="utf-8"), str(f.relative_to(ROOT)))
-            for key in ("type", "summary", "verified"):
-                if not fm.get(key):
-                    err(f"{f.relative_to(ROOT)}: memory file missing '{key}'")
+    absorb(memlint.lint(ROOT, skills=False))  # skills are checked above, with the packs
+
+
+def check_template() -> None:
+    """What install.sh copies must pass the lint it ships; template warnings are expected."""
+    r = memlint.lint(TEMPLATE, skills=False)
+    errors.extend(f"templates/project: {e}" for e in r.errors)
 
 
 def main() -> int:
-    skills = check_skills()
+    skills = check_skills(ROOT / ".agents" / "skills")
+    pack_skills = [s for d in pack_skill_dirs() for s in check_skills(d)]
     check_agents()
     check_symlink()
-    check_readme(skills)
+    check_readme(skills, pack_skills)
     check_json()
     check_links()
     check_memory()
+    check_template()
     for w in warnings:
         print(f"warn  {w}")
     for e in errors:
         print(f"FAIL  {e}")
-    print(f"\n{len(skills)} skills · {len(errors)} errors · {len(warnings)} warnings")
+    packs = f" (+{len(pack_skills)} in packs)" if pack_skills else ""
+    print(f"\n{len(skills)} skills{packs} · {len(errors)} errors · {len(warnings)} warnings")
     return 1 if errors else 0
 
 

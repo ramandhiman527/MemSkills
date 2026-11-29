@@ -25,6 +25,18 @@ bash -n install.sh && ./install.sh --project "$(mktemp -d)" --agents all >/dev/n
 - Dynamic `` !`cmd` `` lines must end with `|| echo "<fallback>"`.
 - Give it a clear stop condition and a short report format.
 
+## Writing a pack
+A pack is for skills and memory that only one kind of project needs (robotics, say), so the core install stays general. Layout, all optional:
+```
+templates/packs/<name>/
+├── README.md                      what it adds (not installed)
+├── .agents/skills/<skill>/SKILL.md
+├── memory/knowledge/<topic>.md    templates with <placeholders>; listed in the user's INDEX on install
+├── AGENTS.snippet.md              appended to AGENTS.md; its first line must be a unique heading
+└── gitignore                      lines appended to .gitignore
+```
+Pack skills follow the same rules as core skills, and get a row in the README **Packs** table. Add an installer smoke test for the pack in `.github/workflows/validate.yml`.
+
 ## Compatibility reports
 Use the *Agent compatibility report* issue template: agent, version, OS, what loaded, what didn't. These move agents from ❓ to ✅.
 
