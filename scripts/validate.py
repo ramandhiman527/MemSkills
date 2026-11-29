@@ -10,7 +10,11 @@ Checks:
   5. Every skill appears in the README skill table; no stale skills in the README.
   6. JSON files parse.
   7. Relative markdown links point to files that exist.
-  8. Memory files (memory/knowledge, memory/episodes) have type/summary/verified frontmatter.
+  8. Memory files (memory/knowledge, memory/episodes) have type/summary/verified frontmatter,
+     `type` matches the folder, `verified` is a real date not in the future, and episodes are
+     named YYYY-MM-DD-<slug>.md. Knowledge not re-verified in 60 days is a warning.
+  9. memory/INDEX.md is a faithful map: it lists every knowledge file and the latest 15
+     episodes, and its Stats line counts match the files. Over 60 lines is a warning.
 Exit code 1 if any check fails. Standard library only (PyYAML used if available).
 """
 from __future__ import annotations
@@ -19,6 +23,7 @@ import json
 import os
 import re
 import sys
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -153,15 +158,103 @@ def check_links() -> None:
                     err(f"{f.relative_to(ROOT)}:{i}: broken link -> {target}")
 
 
+# Limits from docs/memory-architecture.md ("The INDEX", "Operations") and the remember skill.
+STALE_DAYS = 60
+INDEX_MAX_LINES = 60
+RECENT_EPISODES = 15
+EPISODE_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
+# folder name -> [(file, frontmatter, verified date)]
+Found = dict[str, list[tuple[Path, dict, "date | None"]]]
+
+
+def as_date(value: object) -> date | None:
+    """PyYAML parses `2026-11-29` to a date; the fallback parser leaves a string."""
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value).strip())
+    except ValueError:
+        return None
+
+
 def check_memory() -> None:
-    for sub in ("knowledge", "episodes"):
+    today = date.today()
+    found: Found = {}
+    for sub, kind in (("knowledge", "knowledge"), ("episodes", "episode")):
+        found[sub] = []
         for f in sorted((ROOT / "memory" / sub).glob("*.md")):
             if f.name == "README.md":
                 continue
-            fm = parse_frontmatter(f.read_text(encoding="utf-8"), str(f.relative_to(ROOT)))
+            rel = f.relative_to(ROOT)
+            fm = parse_frontmatter(f.read_text(encoding="utf-8"), str(rel))
             for key in ("type", "summary", "verified"):
                 if not fm.get(key):
-                    err(f"{f.relative_to(ROOT)}: memory file missing '{key}'")
+                    err(f"{rel}: memory file missing '{key}'")
+            if fm.get("type") and fm["type"] != kind:
+                err(f"{rel}: type is '{fm['type']}' but files in memory/{sub}/ must be '{kind}'")
+            verified = as_date(fm["verified"]) if fm.get("verified") else None
+            if fm.get("verified") and verified is None:
+                err(f"{rel}: verified '{fm['verified']}' is not a YYYY-MM-DD date")
+            elif verified and verified > today + timedelta(days=1):  # 1 day: CI runs in UTC
+                err(f"{rel}: verified {verified} is in the future")
+            elif kind == "knowledge" and verified and (today - verified).days > STALE_DAYS:
+                warnings.append(
+                    f"{rel}: verified {verified} is over {STALE_DAYS} days old; "
+                    "re-check it (/consolidate --verify)"
+                )
+            if kind == "episode" and not EPISODE_NAME.match(f.name):
+                err(f"{rel}: episode files must be named YYYY-MM-DD-<slug>.md")
+            found[sub].append((f, fm, verified))
+    check_index(found)
+
+
+def check_index(found: Found) -> None:
+    """memory/INDEX.md is the only memory agents load up front, so it must match the files."""
+    index = ROOT / "memory" / "INDEX.md"
+    if not index.exists():
+        err("memory/INDEX.md not found")
+        return
+    lines = index.read_text(encoding="utf-8").splitlines()
+    if len(lines) > INDEX_MAX_LINES:
+        warnings.append(f"memory/INDEX.md: {len(lines)} lines (keep it under {INDEX_MAX_LINES})")
+
+    listed: dict[str, str] = {}
+    for line in lines:
+        for target in LINK.findall(line):
+            listed[target.split("#", 1)[0]] = line
+
+    for f, _, verified in found["knowledge"]:
+        key = f"knowledge/{f.name}"
+        if key not in listed:
+            err(f"memory/INDEX.md: missing {key} (agents only find memory through the INDEX)")
+            continue
+        m = re.search(r"\(verified (\d{4}-\d{2}-\d{2})\)", listed[key])
+        if m and verified and m.group(1) != verified.isoformat():
+            warnings.append(
+                f"memory/INDEX.md: {key} listed as verified {m.group(1)}, file says {verified}"
+            )
+
+    newest = sorted(found["episodes"], key=lambda e: e[0].name, reverse=True)[:RECENT_EPISODES]
+    for f, _, _ in newest:
+        if f"episodes/{f.name}" not in listed:
+            err(f"memory/INDEX.md: missing episodes/{f.name} (list the latest {RECENT_EPISODES})")
+
+    stats = next((ln for ln in lines if re.search(r"\d+ knowledge files?\b", ln)), None)
+    if stats is None:
+        warnings.append("memory/INDEX.md: no Stats line ('<n> knowledge files · <n> episodes')")
+        return
+    episodes = found["episodes"]
+    unconsolidated = [e for e in episodes if str(e[1].get("consolidated", "")).lower() != "true"]
+    for label, pattern, count in (
+        ("knowledge files", r"(\d+) knowledge files?\b", len(found["knowledge"])),
+        ("episodes", r"(\d+) episodes?\b", len(episodes)),
+        ("unconsolidated", r"(\d+) unconsolidated\b", len(unconsolidated)),
+    ):
+        m = re.search(pattern, stats)
+        if m and int(m.group(1)) != count:
+            err(f"memory/INDEX.md: Stats says {m.group(1)} {label}, found {count}")
 
 
 def main() -> int:
