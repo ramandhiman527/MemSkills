@@ -13,7 +13,7 @@ Each phase ships as a minor version, has exit criteria, and feeds the research t
 ## Phase 2: Memory automation · v0.2 ⏳ (target Jan 2027)
 **Goal:** memory maintains itself with minimal human effort.
 - [ ] Session-end capture: Claude Code `Stop`/`SessionEnd` hook proposes a `remember` episode; equivalents documented for other agents
-- [ ] `memskills` CLI: `init`, `install`, `sync`, `doctor`, `index` (rebuild INDEX), `lint` (stale `verified:`, missing sources, oversize files)
+- [ ] `memskills` CLI **in TypeScript** (Node 22+, published to npm, runnable via `npx memskills`): `init`, `install`, `sync`, `doctor`, `index` (rebuild INDEX), `lint` (stale `verified:`, missing sources, oversize files)
 - [ ] Weekly `consolidate` as a cloud scheduled task recipe that opens a PR
 - [ ] Verified skill paths for DeepSeek Harness and Prime Agent; installer tested on macOS, Linux and Windows/WSL
 - [ ] Dogfood: use MemSkills on at least 1 real product repo for 4 weeks and log the episodes
@@ -56,7 +56,7 @@ Each phase ships as a minor version, has exit criteria, and feeds the research t
 2. 🧪 Install MemSkills into **one real product repo** and use `recall` → work → `remember` daily for 2 weeks.
 3. 📚 Send papers as you find them. Each one gets an ID, a note, and a link to a hypothesis.
 4. 🔍 If you use DeepSeek Harness or Prime Agent, report the skills folder that actually loads.
-5. 🧭 Decide the language for the `memskills` CLI: Python (simplest; matches `validate.py`) or TypeScript (matches most agent ecosystems).
+5. ✅ ~~Decide the CLI language~~ → **TypeScript** (decided 2026-11-29).
 
 ## How this roadmap changes
 Edited through PRs only; every change is noted in [CHANGELOG.md](CHANGELOG.md). Research results can and should reorder the phases.

@@ -21,3 +21,4 @@ sources: [README.md, docs/memory-architecture.md, ROADMAP.md]
 
 ## Branches
 - `main` = released and stable (tagged `vX.Y.Z`). `develop` = integration. Feature work goes on `feat/*`, `research/*` or `memory/*` branches, merged into `develop` through PRs. [src: CONTRIBUTING.md · 2026-11-29]
+- The future `memskills` CLI and `memskills-mcp` server will be written in **TypeScript** (Node 22+, npm). Owner decision. [src: owner · 2026-11-29]

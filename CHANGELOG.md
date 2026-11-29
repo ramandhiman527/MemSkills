@@ -3,6 +3,8 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/). Every PR adds a line under **Unreleased**.
 
 ## [Unreleased]
+### Decided
+- `memskills` CLI (Phase 2) will be written in TypeScript.
 
 ## [0.1.0] - 2026-11-29
 First public release: the foundation.

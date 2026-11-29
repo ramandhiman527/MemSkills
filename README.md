@@ -112,7 +112,7 @@ All live in [`.agents/skills/`](.agents/skills/). Invoke as `/name` (Claude Code
 
 **Not yet** (see the roadmap)
 - [ ] Automatic episode capture (hooks at session end)
-- [ ] `memskills` CLI (`init`, `sync`, `doctor`, `index`)
+- [ ] `memskills` CLI in TypeScript (`init`, `sync`, `doctor`, `index`)
 - [ ] Memory search beyond grep (SQLite FTS / embeddings) and an MCP memory server
 - [ ] Benchmark task suite and first experiment results
 - [ ] Verified skill paths for DeepSeek Harness and Prime Agent
