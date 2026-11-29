@@ -15,7 +15,7 @@ Re-verify every 60 days. These tools change fast.
 
 ## Per agent
 - **Claude Code**: rules `CLAUDE.md` (supports `@file` imports); skills `.claude/skills/`, `~/.claude/skills/`; subagents `.claude/agents/`; settings `.claude/settings.json`. [src: code.claude.com/docs/en/skills · 2026-11-29]
-- **Codex**: rules `AGENTS.md` (+ `AGENTS.override.md`, `~/.codex/AGENTS.md`); skills `.agents/skills` from the cwd up to the repo root; invoke with `/skills` or `$name`. [src: developers.openai.com/codex/skills · 2026-11-29]
+- **Codex**: rules `AGENTS.md` (+ `AGENTS.override.md`, `~/.codex/AGENTS.md`); skills `.agents/skills` from the cwd up to the repo root, user `$HOME/.agents/skills`, admin `/etc/codex/skills`; invoke with `/skills` or `$name`. [src: developers.openai.com/codex/skills · 2026-11-29]
 - **Gemini CLI**: rules `GEMINI.md` by default, configurable via `context.fileName` in `.gemini/settings.json`; skills `.gemini/skills/` or `.agents/skills/`; user `~/.gemini/skills/` or `~/.agents/skills/`; `/skills list`, `/skills reload`. [src: geminicli.com/docs/cli/skills, gemini-md · 2026-11-29]
 - **Antigravity**: workspace rules `.agents/rules/` (legacy `.agent/rules`); global rules `~/.gemini/GEMINI.md`; skills `.agents/skills/`; global `~/.gemini/config/skills/` (legacy `~/.gemini/antigravity/skills/`). [src: antigravity.google/docs/skills, rules · 2026-11-29]
 - **Cursor**: reads `AGENTS.md`; rules `.cursor/rules/*.mdc`; skills `.cursor/skills/` or `.agents/skills/` anywhere in the repo. Also auto-imports `~/.claude/skills` and `~/.codex/skills`, so expect duplicate names. [src: cursor.com/docs/skills; forum.cursor.com · 2026-11-29]

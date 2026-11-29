@@ -147,7 +147,7 @@ global)
     echo "• Cursor: picks up ~/.claude/skills automatically (may list a skill twice)"
   fi
   if has codex; then
-    echo "• Codex: if /skills doesn't list them, also run: mkdir -p ~/.codex && ln -s ~/.agents/skills ~/.codex/skills"
+    echo "• Codex: reads ~/.agents/skills (USER scope), nothing else to do"
   fi
   if has hermes; then hermes_note "$HOME/.agents/skills"; fi
   echo
