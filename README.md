@@ -44,12 +44,14 @@ Then open `~/code/your-app/AGENTS.md`, fill in the `<placeholders>`, start any a
 │ AGENTS.md        rules   (M3) │   │ .agents/skills/*/SKILL.md  procedures (M3)│
 │ memory/INDEX.md  the map ─────┼──▶│ memory/knowledge/*.md      facts      (M2)│
 └───────────────────────────────┘   │ memory/episodes/*.md       history    (M1)│
- M0 working = context + notes/       └───────────────────────────────────────────┘
+ M0 working = notes/now.md            └───────────────────────────────────────────┘
+ M5 session = notes/sessions/ · M6 prospective = notes/followups.md (when:/changed: triggers)
+ M7 parametric = model weights, corrected in knowledge/corrections.md · M8 cache = derived, git-ignored
  M4 personal = CLAUDE.local.md (never committed)
 
  learning:  episode ──▶ fact ──▶ rule or skill      (agents propose, humans approve via PR)
 ```
-Three skills run the loop: **`recall`** (read before work) → **`remember`** (write an episode after work) → **`consolidate`** (weekly: merge, promote, forget, re-index).
+Three skills run the loop: **`recall`** (resume and read before work) → **`remember`** (distill the session log into an episode after work) → **`consolidate`** (weekly: merge, promote, forget, re-index). **`python3 memory/lint.py`** checks every memory type in any project, including facts that check themselves against the code (`[check: src/auth.ts contains "30 * DAY"]`). `--due` shows what to pick up at the start of a session. In Claude Code, hooks do these steps automatically.
 Full spec: **[docs/memory-architecture.md](docs/memory-architecture.md)**. This repo uses it on itself; see [memory/](memory/INDEX.md).
 
 ## Works with 10 coding agents
@@ -118,9 +120,12 @@ The robotics pack also adds `ros2.md`, `hardware.md` and `sim-to-real.md` knowle
 - [x] Research track: 15 verified seed papers, 7 falsifiable hypotheses, experiment protocol
 - [x] CI: skill/agent/memory validation, link check, shellcheck, installer smoke test, secret scan
 - [x] Prerequisite checker (`scripts/doctor.sh`)
+- [x] Eight memory types, each with a robustness mechanism; `memory/lint.py` in every project (Unreleased)
+- [x] Claude Code memory hooks: resume after compaction, session-end capture (Unreleased)
+- [x] Opt-in packs; robotics pack with `launch-sim` and `[safety]` rules (Unreleased)
 
 **Not yet** (see the roadmap)
-- [ ] Automatic episode capture (hooks at session end)
+- [ ] Fully automatic episodes (today the `SessionEnd` hook logs the session; `remember` still writes the episode)
 - [ ] `memskills` CLI in TypeScript (`init`, `sync`, `doctor`, `index`)
 - [ ] Memory search beyond grep (SQLite FTS / embeddings) and an MCP memory server
 - [ ] Benchmark task suite and first experiment results

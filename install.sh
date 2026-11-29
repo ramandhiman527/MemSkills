@@ -170,7 +170,8 @@ project)
   if has hermes; then hermes_note "$P/.agents/skills"; fi
 
   if [ -f "$P/.gitignore" ]; then
-    for line in ".claude/settings.local.json" "CLAUDE.local.md" ".claude/agent-memory-local/" ".env" ".env.*"; do
+    for line in ".claude/settings.local.json" "CLAUDE.local.md" ".claude/agent-memory-local/" ".env" ".env.*" \
+                "notes/sessions/*" "!notes/sessions/README.md" "memory/.cache/"; do
       grep -qxF "$line" "$P/.gitignore" || { echo "$line" >> "$P/.gitignore"; say add ".gitignore: $line"; }
     done
   else

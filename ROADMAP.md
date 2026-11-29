@@ -12,7 +12,8 @@ Each phase ships as a minor version, has exit criteria, and feeds the research t
 
 ## Phase 2: Memory automation · v0.2 ⏳ (target Jan 2027)
 **Goal:** memory maintains itself with minimal human effort.
-- [ ] Session-end capture: Claude Code `Stop`/`SessionEnd` hook proposes a `remember` episode; equivalents documented for other agents
+- [~] Session-end capture: the Claude Code `SessionEnd` hook logs the session and `SessionStart` asks for `remember`; other agents follow `AGENTS.md`. Still to do: draft the episode automatically
+- [x] Memory lint (`memory/lint.py`, stdlib Python): stale `verified:`, `[check: …]` facts, INDEX drift, due follow-ups. Port to the TypeScript CLI's `lint`
 - [ ] `memskills` CLI **in TypeScript** (Node 22+, published to npm, runnable via `npx memskills`): `init`, `install`, `sync`, `doctor`, `index` (rebuild INDEX), `lint` (stale `verified:`, missing sources, oversize files)
 - [ ] Weekly `consolidate` as a cloud scheduled task recipe that opens a PR
 - [ ] Verified skill paths for DeepSeek Harness and Prime Agent; installer tested on macOS, Linux and Windows/WSL

@@ -1,0 +1,2 @@
+# Match the existing code style; the Claude Code format hook runs `ruff format`.
+line-length = 100

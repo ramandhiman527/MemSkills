@@ -30,4 +30,8 @@
 | Weekly | `/consolidate` (or schedule it with `/schedule`) |
 
 ### Hooks
-`PostToolUse` runs `.claude/hooks/format.sh` after every edit. Don't hand-format.
+- `PostToolUse` runs `.claude/hooks/format.sh` after every edit. Don't hand-format.
+- `.claude/hooks/memory.sh` automates the memory steps in AGENTS.md (other agents do them by hand):
+  - `SessionStart` shows `notes/now.md` if it's active, plus due follow-ups and session logs not yet distilled, including after `/clear`, a resume or compaction.
+  - `PreCompact` asks the compaction summary to keep `notes/now.md`, and logs `[compact]`.
+  - `SessionEnd` appends an `[end]` line, with the files changed, to today's session log.

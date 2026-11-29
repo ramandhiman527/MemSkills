@@ -1,0 +1,1 @@
+../templates/project/memory/lint.py
