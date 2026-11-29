@@ -3,6 +3,14 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/). Every PR adds a line under **Unreleased**.
 
 ## [Unreleased]
+### Added
+- **Packs**: opt-in, domain-specific skills and memory templates in `templates/packs/<name>/`, installed with `install.sh --project <path> --pack <name>`. A pack adds skills, knowledge templates (also listed in `memory/INDEX.md`), an `AGENTS.md` section and `.gitignore` lines, and never overwrites a file. `validate.py` checks pack skills like core skills.
+- **Robotics pack**: the `launch-sim` skill (build a ROS 2 workspace, launch the sim, health-check nodes and topic rates, run a scenario, record a bag, report), the `ros2.md`, `hardware.md` and `sim-to-real.md` knowledge templates, and robotics rules for `AGENTS.md`. Commands checked against the ROS 2 Jazzy docs.
+- `scripts/validate.py` checks that `memory/INDEX.md` matches the memory files: every knowledge file and the latest 15 episodes are listed, and the Stats counts are right. It also checks that `type` matches the folder, `verified` is a real date, and episodes are named `YYYY-MM-DD-<slug>.md`. Knowledge older than 60 days and an INDEX over 60 lines are warnings.
+
+### Changed
+- `remember` now also bumps the Stats line in `memory/INDEX.md`.
+
 ### Decided
 - `memskills` CLI (Phase 2) will be written in TypeScript.
 

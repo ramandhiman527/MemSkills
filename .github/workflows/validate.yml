@@ -43,6 +43,21 @@ jobs:
           test ! -e /tmp/proj/.agents/skills/add-paper
           ./install.sh --project /tmp/proj --agents all | grep -q "skip"
 
+      - name: Installer smoke test (robotics pack)
+        run: |
+          mkdir -p /tmp/robot && git -C /tmp/robot init -q
+          ./install.sh --project /tmp/robot --agents all --pack robotics
+          test -f /tmp/robot/.claude/skills/launch-sim/SKILL.md
+          test -f /tmp/robot/memory/knowledge/sim-to-real.md
+          grep -q "](knowledge/ros2.md)" /tmp/robot/memory/INDEX.md
+          grep -q "^3 knowledge files" /tmp/robot/memory/INDEX.md
+          grep -qxF "## Robotics (MemSkills robotics pack)" /tmp/robot/AGENTS.md
+          grep -qxF "notes/sim/" /tmp/robot/.gitignore
+          cp /tmp/robot/AGENTS.md /tmp/robot-agents.md
+          ./install.sh --project /tmp/robot --agents all --pack robotics
+          cmp /tmp/robot/AGENTS.md /tmp/robot-agents.md
+          if ./install.sh --project /tmp/robot --pack no-such-pack; then exit 1; fi
+
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2
         env:
