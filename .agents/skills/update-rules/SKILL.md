@@ -11,10 +11,11 @@ Lesson: $ARGUMENTS (if empty, find the corrections the user made in this session
 1. **Phrase it as a rule**: one line, imperative, specific, checkable.
    - Bad: "be careful with dates"
    - Good: "Store timestamps as UTC `timestamptz`; convert to local time only in the UI layer."
-2. **Pick the right file:**
-   - Applies to every agent (Claude, Codex, Cursor…) → `AGENTS.md`
+2. **Pick the right file** (MemSkills memory layers):
+   - A **rule** ("always/never…") for every agent (Claude, Codex, Gemini, Cursor…) → `AGENTS.md` (M3 procedural)
+   - A **fact** ("X works like Y") rather than a rule → `memory/knowledge/<topic>.md` with a source and `verified:` date (M2 semantic), plus a line in `memory/INDEX.md` if the file is new
    - Claude Code-specific (skills, subagents, hooks) → `CLAUDE.md`
-   - Personal preference, not for the team → `CLAUDE.local.md` (git-ignored)
+   - Personal preference, not for the team → `CLAUDE.local.md` (git-ignored) (M4 personal)
    - Only one folder → `<folder>/AGENTS.md`
 3. **Deduplicate.** If a similar rule exists, sharpen it instead of adding a second one. If the new rule contradicts an old one, replace the old one.
 4. **Keep the file lean.** Memory files load into every session. If `AGENTS.md` passes ~200 lines, move detail into `docs/` and leave a one-line pointer.

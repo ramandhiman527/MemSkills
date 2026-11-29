@@ -1,43 +1,34 @@
-# AGENTS.md
+# AGENTS.md: working on the MemSkills repo itself
 
-Rules for every coding agent working in this repo: Claude Code, Codex, Cursor, Gemini CLI, Copilot. Keep this file under ~200 lines. Put details in `docs/` and link to them.
+Rules for any coding agent contributing to **this** repository. (The template that MemSkills installs into *other* projects is `templates/project/AGENTS.md`.)
 
-> **Template.** Replace every `<…>` placeholder when you copy this into a project.
+## What this repo is
+Portable skills + a repo-native memory architecture + a research track for coding agents. Read `README.md` for the overview and `memory/INDEX.md` for project memory.
 
-## Project
-- **What:** <one sentence: who it's for and what it does>
-- **Stack:** <e.g. TypeScript, React (Vite), Node/Hono API, Postgres, Tailwind>
-- **Domain rules:** `docs/domain.md`. Read it before changing business logic.
-- **Decisions:** `docs/adr/`
+## Layout
+- `.agents/skills/<name>/SKILL.md`: **canonical skills**. Edit skills only here. `.claude/skills` is a symlink.
+- `.claude/`: Claude Code subagents, settings, hooks, `loop.md`
+- `templates/project/`: what `install.sh --project` copies into a user's repo
+- `docs/`: specs and guides (`memory-architecture.md` is the core spec)
+- `memory/`: this repo's own memory (we use what we build)
+- `research/`: papers, notes, hypotheses, experiments
+- `scripts/validate.py`: structure and consistency checks (CI runs it)
 
 ## Commands
 ```bash
-<pnpm install>        # install
-<pnpm dev>            # run locally
-<pnpm test>           # unit tests (must pass before "done")
-<pnpm typecheck>      # types
-<pnpm lint>           # lint
-<pnpm build>          # production build
+python3 scripts/validate.py          # must pass before every commit
+bash -n install.sh                   # syntax check
+./install.sh --project /tmp/t --agents all   # smoke test into a scratch repo
 ```
 
-## How we work
-1. **Plan before code** for anything touching 3+ files: write `notes/plan-<slug>.md` with a verification step for every change.
-2. **"Done" means verified.** Run the tests, typecheck and the real flow. Show the output. Never claim a pass you didn't see.
-3. **Small diffs.** One concern per commit. No drive-by refactors; log them in `notes/followups.md`.
-4. **Fix root causes**, not symptoms. Reproduce first, then add a regression test.
-5. **Boring tech.** Use the existing stack and libraries. A new dependency needs a one-line reason in the PR.
-6. **Same error twice → stop**, re-read the plan, and change approach.
-
-## Code style
-- <naming, file layout, error-handling pattern, test style>
-- Match the surrounding code over personal preference.
-
-## Never
-- Commit secrets, or read `.env*` files
-- Push to `main`, force-push shared branches, or merge without review
-- Delete or skip tests to make a build pass
-- Run destructive DB commands outside a migration
-
-## Memory
-- Corrections become rules here (one line each). Log them in `notes/rules-changelog.md`.
-- Per-project notes: `notes/`. Update them after each PR.
+## Rules
+1. **Every PR that adds, renames or removes a skill updates** the README skill table, `CHANGELOG.md` (Unreleased), and `templates/project/AGENTS.md` if the skill is user-facing. `validate.py` enforces the README table.
+2. **Skill format:** folder name = `name` (kebab-case, verb-noun); `description` ≤ 1024 characters, use case first, then triggers; body under ~100 lines; must work without Claude-only features. Claude-only frontmatter is allowed as an extra.
+3. **Dynamic `` !`cmd` `` lines must never fail.** End each with `|| echo "<fallback>"`.
+4. **Verify claims.** Tool behaviour gets a link to official docs; papers get a verified arXiv/DOI link. Never cite from memory.
+5. **Agent compatibility facts** go in `memory/knowledge/agent-compatibility.md`, with a source and date.
+6. **Research:** add papers with the `add-paper` skill; hypotheses must stay falsifiable.
+7. **Branches:** work on `feat/*`, `research/*`, `memory/*` or `docs/*`; PR into `develop`. `main` only receives releases.
+8. **Commits:** imperative subject ≤ 72 characters. Explain why in the body.
+9. **Before finishing:** run `remember` and keep `memory/INDEX.md` current.
+10. **Never** commit secrets or personal data. This repo is public.

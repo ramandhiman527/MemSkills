@@ -19,7 +19,7 @@ Stop retrying. Diagnose first.
 ## 2. Apply the matching fix
 | Failure | Fix |
 |---|---|
-| Context | Have `explorer` map just the relevant slice; write a `notes/map-<area>.md`; work in a smaller sub-directory |
+| Context | Have `explorer` map just the relevant slice; save the map as `memory/knowledge/map-<area>.md` so future sessions can reuse it; work in a smaller sub-directory |
 | Knowledge | Have `researcher` pull the docs into `docs/vendor/`; add examples of correct code to AGENTS.md |
 | Feedback | Build the check first (test, script, screenshot), then `/hill-climb` |
 | Spec | Ask the user 3 sharp questions; write the answers into the plan |

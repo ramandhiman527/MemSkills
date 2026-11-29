@@ -8,8 +8,8 @@ argument-hint: "[the workflow to capture]"
 
 1. **Extract the procedure** from this session (or from the user's description): trigger, inputs, steps, checks, output.
 2. **Pick the right shape:**
-   - Steps run in the current conversation → **skill**: `.claude/skills/<verb-noun>/SKILL.md`
-   - Self-contained work that would flood the context → **subagent**: `.claude/agents/<role>.md`
+   - Steps run in the current conversation → **skill**: `.agents/skills/<verb-noun>/SKILL.md`. This is the shared path most agents read; Claude Code reaches it through the `.claude/skills` symlink.
+   - Self-contained work that would flood the context → **subagent**: `.claude/agents/<role>.md` (Claude Code; other agents can reuse the body as a role prompt)
    - Should run on its own on a timer → a skill, then schedule it with `/loop` (in-session) or `/schedule` (cloud)
 3. **Name it** in kebab-case, verb-noun, short enough to type: `deploy-preview`, `seed-db`, `triage-issues`. Check it doesn't clash with an existing skill or a built-in command.
 4. **Write the frontmatter:**
