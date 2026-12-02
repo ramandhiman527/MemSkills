@@ -3,6 +3,9 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: [SemVer](https://semver.org/). Every PR adds a line under **Unreleased**.
 
 ## [Unreleased]
+### Added
+- `docs/security-review.md`: security surface of the repo (it has no authentication code), a register of open PRs #2-#4 with review findings and merge status, and a prioritised task list. `docs/reviews/0001-hook-newline-fix.patch`: tested fix for a Low finding in PR #4.
+
 ### Decided
 - `memskills` CLI (Phase 2) will be written in TypeScript.
 

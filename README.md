@@ -155,7 +155,7 @@ MemSkills/
 ├── .agents/rules/         Antigravity rule → AGENTS.md
 ├── .claude/               Claude Code: skills symlink, 6 subagents, settings, hooks, loop.md
 ├── .gemini/               Gemini CLI: loads AGENTS.md
-├── docs/                  memory-architecture (spec) · agents/ · agent-team · loops · lessons
+├── docs/                  memory-architecture (spec) · agents/ · agent-team · loops · lessons · security-review (PR register, next tasks)
 ├── memory/                MemSkills' own memory (INDEX, knowledge, episodes)
 ├── research/              papers · notes · hypotheses · experiments · reading log
 ├── templates/project/     what install.sh copies into your projects

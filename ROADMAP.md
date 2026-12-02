@@ -52,6 +52,7 @@ Each phase ships as a minor version, has exit criteria, and feeds the research t
 ---
 
 ## Focus right now (owner checklist)
+0. 🔀 **Unblock PRs #2 → #3 → #4** (reviewed, tests pass locally, not merged): approve their workflow runs, then merge in order. Details and the full task list: [docs/security-review.md](docs/security-review.md).
 1. ✍️ Rewrite the **Why MemSkills** section of the README in your own words.
 2. 🧪 Install MemSkills into **one real product repo** and use `recall` → work → `remember` daily for 2 weeks.
 3. 📚 Send papers as you find them. Each one gets an ID, a note, and a link to a hypothesis.
