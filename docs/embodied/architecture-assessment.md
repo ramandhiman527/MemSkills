@@ -2,6 +2,7 @@
 
 > **Status:** proposal, 2026-12-14. Nothing in this document is implemented yet unless it says "exists today".
 > **Scope:** how MemSkills grows from skills and memory for coding agents into a memory-driven intelligence and orchestration layer for robots, **alongside** the [PULSE](https://github.com/Anurag9Dhiman/Pulse) physical-agent runtime, without duplicating or redesigning it.
+> **Primary testbed:** DeskWorld ([deskworld.md](deskworld.md), [ADR 0002](../adr/0002-deskworld-is-the-primary-testbed.md)). This assessment stays runtime-level; DeskWorld-specific mapping lives in deskworld.md.
 > **Companion docs:** [contracts.md](contracts.md) (schemas and integration contracts) · [roadmap.md](roadmap.md) (phases, metrics, experiments) · [ADR 0001](../adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md) (library vs SDK vs framework vs harness)
 > **Papers:** P16–P28 in [research/papers.md](../../research/papers.md), notes in [research/notes/](../../research/notes/), BibTeX in [research/references.bib](../../research/references.bib).
 
@@ -219,6 +220,7 @@ Run:
 Exit criteria: planner calls per completed task drop; verified success unchanged; PULSE denials identical with and without MemSkills; all steps recorded; no PULSE file changed. This is Phase E1–E2 in [roadmap.md](roadmap.md).
 
 ## 9. Risks and open questions
+- **One-benchmark bias.** DeskWorld is the primary testbed; memory claims are paired with an external memory benchmark, and DeskWorld specifics stay in its adapter (ADR 0002).
 - **Language split.** The owner decided the `memskills` CLI is TypeScript (2026-11-29). PULSE is Python and the adapter must run in-process. [ADR 0001](../adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md), accepted 2026-12-14, resolves this: JSON Schema is the shared contract, the PULSE adapter is Python, and the TypeScript CLI stays.
 - **Who owns which repo.** PULSE is maintained separately. Any PULSE-side change suggested in [Section 2.3](#23-gaps) is a conversation with its maintainers, not part of this plan.
 - **Cloud storage.** Choice of object store and index (for example S3-compatible storage + Postgres with full-text and vector search) is deferred to Phase E3, after local JSONL proves the schema.

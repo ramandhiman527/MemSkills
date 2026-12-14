@@ -71,6 +71,7 @@ One JSON line per event, append-only. Field names reuse PULSE's `TelemetryEvent`
   "env": "sim",
   "robot": {"id": "mock-arm-1", "embodiment": "mock-arm", "adapter": "par.robots.mock.MockRobot"},
   "runtime": {"name": "pulse", "commit": "fea3045", "profile": "simulation"},
+  "dataset": {"name": "deskworld", "upstream": "ComputerXRobot-Bench", "commit": "072aa58", "split": "test", "track": "vision", "task_template": "write_note", "episode_id": "test/write_note/7"},
   "goal": "pick the cube and place it in the bin",
   "route": {"tier": "R0", "skill_id": "pick-and-place", "skill_version": 3, "novelty": 0.08, "retrieval_score": 0.94},
   "proposal": {"source": "skill_engine", "skill_name": "place", "parameters": {"target": "bin"}},
@@ -94,6 +95,7 @@ At task end, one `kind: outcome` record:
 - Denials, modifications, escalations and failures are always recorded. They are the most useful data for learning and for safety audits.
 - `planner_reported_success` and `verified.passed` are separate fields (PULSE exp22 shows why).
 - Observations and images are stored by reference; image retention is off by default.
+- For DeskWorld, UI events, `Desktop.state()` and the expert's skill label are stored for verification and labelling only; they are never fed back to the agent as observations.
 - Credentials and API keys are redacted before writing; `redactions` lists what was removed.
 
 ## 3. Memory model (store layout)

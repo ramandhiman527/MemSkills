@@ -1,7 +1,7 @@
 ---
 type: knowledge
 topic: embodied
-summary: Proposed embodied direction, the PULSE runtime's extension points, the safety principle and paper verification flags
+summary: Embodied direction, DeskWorld testbed facts, PULSE extension points, the safety principle and verification flags
 verified: 2026-12-14
 sources: [docs/embodied/architecture-assessment.md, docs/embodied/contracts.md, research/papers.md, https://github.com/Anurag9Dhiman/Pulse @ fea3045]
 ---
@@ -9,6 +9,14 @@ sources: [docs/embodied/architecture-assessment.md, docs/embodied/contracts.md, 
 ## Direction (proposed, not yet accepted by the owner)
 - MemSkills is extending into an experience and skill layer for robot-use agents, beside the PULSE runtime. Design only; no embodied code yet. [src: docs/embodied/README.md · 2026-12-14] [check: docs/embodied/README.md contains "design only"]
 - Decided form: an SDK (JSON Schema contracts + a thin Python adapter for PULSE + tools), not a framework or harness; the TypeScript CLI decision stands. Owner decision. [src: docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md · 2026-12-14] [check: docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md contains "accepted"]
+
+## DeskWorld (verified against ComputerXRobot @ 072aa58, 2026-12-14)
+- Primary embodied testbed, owner decision (ADR 0002). [src: docs/adr/0002-deskworld-is-the-primary-testbed.md · 2026-12-14] [check: docs/adr/0002-deskworld-is-the-primary-testbed.md contains "accepted"]
+- The repo never says "DeskWorld"; it is ComputerXRobot-Bench (`BENCHMARK_NAME`), version string 1.1.0 though code has 13 tasks and published tables are the 9-task v1.1 set. Cite the commit. [src: research/pure-research/deskworld-audit.md · 2026-12-14]
+- APIs: `ComputerUseEnv.reset/step([dx,dy,dz,finger])/metrics()`; harness `Agent(env).reset(instruction, seed)/act(obs)` loaded as `<module>:<Class>`; Gymnasium wrapper lacks the hard tier. [src: deskworld-audit.md §1.3–1.4, §2.1 · 2026-12-14]
+- Tests: 89 passed on CPU (Python 3.13, unpinned latest deps) after installing Mesa EGL; without EGL one rendering test fails. [src: deskworld-audit.md §4 · 2026-12-14]
+- No PULSE link, no safety layer, no per-step experience log, no held-out template split, no cross-episode memory task. Ground truth (`is_success`, `ui_state`, expert action) must stay host-only. [src: deskworld-audit.md §3, §5 · 2026-12-14]
+- arxiv.org, export.arxiv.org and corl2026-memory.github.io are blocked from the shell; WebFetch, alphaXiv and Firecrawl reach them. The CoRL workshop list needs a JS-rendering scrape. [src: research session · 2026-12-14]
 
 ## Safety principle
 - Memory, retrieved skills and model confidence never bypass runtime safety. MemSkills never executes robot actions, constructs safety decisions, acts as the human-approval callback, changes profiles or registers capabilities at runtime. [src: AGENTS.md rule 11 · 2026-12-14] [check: AGENTS.md contains "Embodied work never bypasses runtime safety"]
@@ -21,5 +29,7 @@ sources: [docs/embodied/architecture-assessment.md, docs/embodied/contracts.md, 
 - Non-service tests: 210 passed, 1 skipped (local run, 2026-12-14). Runtime overhead ~21 µs per step (PULSE exp09 result file). [src: local pytest; experiments/results/exp09_runtime_latency_overhead.json · 2026-12-14]
 
 ## Paper verification flags
+- EmbodiedSWE (P17): "hack rate" is not defined in the released code; HF lists Haoxiang You first, arXiv Zeyu Shen. [src: research/pure-research/embodiedswe-codebase.md · 2026-12-14]
+- EmbodiedSWE's `transfer` condition (agent-written shared notes) is the free-form memory baseline for EXP-D08. [src: eval/prompts/rules/transfer_experience.md in EmbodiedSWE @ 67f44e8 · 2026-12-14]
 - LYRA (P21): IEEE RA-L acceptance stated in the arXiv PDF header; IEEE Xplore document 11740144; volume, pages and DOI not yet confirmed. [src: research/papers.md · 2026-12-14]
 - ASPIRE (P16): arXiv v2 lists 16 authors, the project page BibTeX 17 (adds Max Fu). [src: arXiv 2607.00272, project page · 2026-12-14]

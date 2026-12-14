@@ -24,7 +24,7 @@ MemSkills is both a toolkit and a research project. The toolkit is the hypothesi
 - **RQ3.3** What are the failure modes: memory poisoning, over-anchoring on stale lessons, rule bloat?
 
 ### Track 4: Embodied experience and skills (`EMB`, `SAFE`), proposed 2026-12-14
-Extends the memory question from coding agents to robots running on [PULSE](https://github.com/Anurag9Dhiman/Pulse). Design: [docs/embodied/architecture-assessment.md](../docs/embodied/architecture-assessment.md).
+Extends the memory question from coding agents to robots running on [PULSE](https://github.com/Anurag9Dhiman/Pulse), measured primarily on **DeskWorld** ([ComputerXRobot](https://github.com/Anurag9Dhiman/ComputerXRobot): a robot arm using a computer through a physical keyboard and mouse). Testbed: [docs/embodied/deskworld.md](../docs/embodied/deskworld.md). Deep codebase and landscape studies: [pure-research/](pure-research/README.md). Design: [docs/embodied/architecture-assessment.md](../docs/embodied/architecture-assessment.md).
 - **RQ4.1** Can every robot step be captured as a verifiable experience record without slowing or changing the runtime?
 - **RQ4.2** Does a validated, retrievable skill library reduce planning cost and improve compositional generalisation on real task distributions?
 - **RQ4.3** Which memory types (episodic, semantic, procedural, spatial) pay for themselves on long-horizon robot tasks?
@@ -45,6 +45,8 @@ Hypotheses with predicted outcomes: [hypotheses.md](hypotheses.md).
 | [notes/](notes/) | One note per paper read (template: [notes/_template.md](notes/_template.md)) |
 | [hypotheses.md](hypotheses.md) | Falsifiable hypotheses linked to research questions |
 | [experiments/](experiments/README.md) | Experiment protocol and one folder per experiment |
+| [pure-research/](pure-research/README.md) | Codebase, dataset, workshop and benchmark-landscape studies with gap analyses |
+| [references.bib](references.bib) | BibTeX for the embodied papers and resources |
 | [reading-log.md](reading-log.md) | A dated log of what was read and what changed because of it |
 
 ## How to contribute research

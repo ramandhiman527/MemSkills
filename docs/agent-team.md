@@ -45,3 +45,21 @@ Model aliases (`opus`, `sonnet`, `fable`) resolve to Claude Code's built-in defa
 - **Cheapest sensible:** `/model opusplan`: Opus plans, Sonnet executes, no advisor.
 - **Max quality:** main `opus` at `xhigh`, advisor `fable`, verifier on every PR.
 - **Solo, small repo:** skip the subagents and just use `/plan-first` + `/ship-check`.
+
+## Embodied team
+Ten subagents for MemSkills' embodied work on PULSE and DeskWorld, in `.claude/agents/`. Reviewers are read-only and do not share the author's context.
+
+| Agent | Responsibility | Model / effort | Writes? |
+|---|---|---|---|
+| `product-architect` | Product requirements, architecture and ADRs | opus / high | docs, ADRs |
+| `robotics-researcher` | Embodied AI papers, methods, codebases and technical comparisons | opus / high | `research/` |
+| `memory-engineer` | Memory, retrieval, consolidation and experience | sonnet / high | code, schemas |
+| `skill-engineer` | Skill contracts, composition and execution | sonnet / high | code, schemas |
+| `decision-engineer` | Routing, novelty and OOD mechanisms | opus / high | code |
+| `integration-engineer` | PULSE, DeskWorld, ROS 2, simulators and hardware adapters | sonnet / high | adapters |
+| `safety-reviewer` | Independent safety and security review | opus / high | no (read-only) |
+| `test-engineer` | Unit, integration and regression tests | sonnet / medium | tests |
+| `benchmark-engineer` | Evaluation datasets, baselines and metrics (DeskWorld first) | opus / high | experiment specs, results |
+| `code-reviewer` | Architecture, maintainability and regression review | opus / high | no (read-only) |
+
+**Typical flow:** `product-architect` (requirements, ADR) → `robotics-researcher` (prior work) → engineers in parallel on separate files or worktrees → `test-engineer` → `benchmark-engineer` (experiment) → `safety-reviewer` and `code-reviewer` → the main session merges. Claude Code loads new agent files at session start; in an already running session, the same instructions can be given to a general-purpose subagent by pointing it at the agent file.

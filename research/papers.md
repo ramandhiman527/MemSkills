@@ -1,6 +1,6 @@
 # Papers
 
-The bibliography for MemSkills. Every arXiv ID here was checked against arXiv before it was added: P01–P15 **verified 2026-11-29**, P16–P28 **verified 2026-12-14**. BibTeX for the embodied papers: [references.bib](references.bib).
+The bibliography for MemSkills. Every arXiv ID here was checked against arXiv before it was added: P01–P15 **verified 2026-11-29**, P16–P29 **verified 2026-12-14**. BibTeX for the embodied papers: [references.bib](references.bib).
 
 **Tracks:** `MEM` memory architecture · `ORC` multi-agent orchestration · `SELF` self-improving loops · `EVAL` evaluation · `EMB` embodied skills and robot memory · `SAFE` physical AI safety
 **Status:** `queued` → `reading` → `noted` (has a note in [notes/](notes/)) → `applied` (shaped a MemSkills design or experiment)
@@ -56,6 +56,23 @@ Prior work the assessment compares against. Not yet noted.
 | P26 | [ReMEmbR: Building and Reasoning Over Long-Horizon Spatio-Temporal Memory for Robot Navigation](https://arxiv.org/abs/2409.13682): Anwar, Welsh, Biswas, et al. | 2024 | MEM | A concrete spatio-temporal memory design (captioned observations indexed by time and position) for the spatial layer | queued |
 | P27 | [SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents](https://arxiv.org/abs/2412.13178): Yin, Pang, Ding, et al. | 2024 | EVAL | Safety benchmark PULSE already maps (exp29); the semantic-hazard part is what the router's risk check must cover | queued |
 | P28 | [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246): Kim, Pertsch, Karamcheti, et al. | 2024 | EMB | An open VLA backbone; skills must be able to call a learned policy as well as a program | queued |
+| P29 | [MemoHarness: Agent Harnesses That Learn from Experience](https://arxiv.org/abs/2607.14159): Huang, Wang, Bao, et al. | 2026 | SELF | A two-level experience bank (diagnosed per-case runs beside distilled patterns) drives per-case adaptation of an agent's control layer. Evidence for diagnose-before-store and for keeping raw episodes beside distilled knowledge; safety settings must stay outside any self-editing search space | noted |
+
+## Codebases, datasets and resources (added 2026-12-14)
+Studied in [pure-research/](pure-research/README.md). Commits are the ones we read.
+
+| Resource | What it is | Study |
+|---|---|---|
+| [ComputerXRobot / DeskWorld](https://github.com/Anurag9Dhiman/ComputerXRobot) @ `072aa58` | ComputerXRobot-Bench: MuJoCo arm operating a keyboard and mouse against a simulated desktop. **MemSkills' primary testbed** ([ADR 0002](../docs/adr/0002-deskworld-is-the-primary-testbed.md)) | [deskworld-audit.md](pure-research/deskworld-audit.md) |
+| [NVlabs/ASPIRE](https://github.com/NVlabs/ASPIRE) @ `fa00f0e` (+ `v0.1` @ `317a72e`) | Code for P16 | [aspire-codebase.md](pure-research/aspire-codebase.md) |
+| [EmbodiedSWE/EmbodiedSWE](https://github.com/EmbodiedSWE/EmbodiedSWE) @ `67f44e8` · [HF paper page](https://huggingface.co/papers/2609.27308) | Code and community page for P17 | [embodiedswe-codebase.md](pure-research/embodiedswe-codebase.md) |
+| [CoRL 2026 workshop: Memory for Robot Foundation Models](https://corl2026-memory.github.io/papers.html) | 35 non-archival accepted papers | [corl2026-memory-workshop.md](pure-research/corl2026-memory-workshop.md) |
+| [Awesome-Robotic-Benchmarks](https://github.com/HaoranZhangumich/Awesome-Robotic-Benchmarks) @ `8cf6e95` | Curated list, 361 entries over 13 domains | [benchmark-landscape.md](pure-research/benchmark-landscape.md) |
+
+**Further verification flags (2026-12-14)**
+- P17: the Hugging Face page lists Haoxiang You first; the arXiv abstract page lists Zeyu Shen first. We follow arXiv.
+- P29: the code link (`github.com/HowieHwong/MemoHarness`) is stated in the PDF but was not opened; affiliations are unverified.
+- CoRL 2026 workshop papers: none listed with arXiv IDs; numbers come from the workshop page's abstracts only.
 
 ## Systems to study (not papers)
 | System | Why |

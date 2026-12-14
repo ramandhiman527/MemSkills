@@ -1,17 +1,17 @@
 # Embodied MemSkills: roadmap, metrics and experiments
 
 > **Status:** proposal, 2026-12-14. A parallel track to the main [ROADMAP.md](../../ROADMAP.md); it does not replace the coding-memory phases. Dates are not set until the owner approves the direction.
-> Design: [architecture-assessment.md](architecture-assessment.md) · Schemas: [contracts.md](contracts.md) · Hypotheses H8–H13: [research/hypotheses.md](../../research/hypotheses.md)
+> Primary testbed: **DeskWorld** ([deskworld.md](deskworld.md)). Design: [architecture-assessment.md](architecture-assessment.md) · Schemas: [contracts.md](contracts.md) · Hypotheses H8–H13: [research/hypotheses.md](../../research/hypotheses.md)
 
 ## 1. Phases
 | Phase | Theme | Deliverables | Exit criteria |
 |---|---|---|---|
-| **E0** ✅ (this PR) | Research and design | Six reference papers verified and noted (P16–P21), related work (P22–P28), architecture assessment, contracts, ADR 0001, hypotheses H8–H13 | ADR 0001 accepted 2026-12-14; owner reviews the direction in this PR |
-| **E1** | Experience capture | JSON Schemas for `SkillSpec` and `Experience`; `memskills-pulse` package with `ExperienceRecorder`; fixtures recorded from `par demo` and PULSE exp19/exp21 | H8: 100% of steps captured (including denials); ≤1 ms p95 added per step; no PULSE file changed |
-| **E2** | Skill library and retrieval | `SkillPlanner`, `MemoryDecisionEngine`, consolidation script, `SkillSpec` lint; the [smallest prototype](architecture-assessment.md#8-smallest-end-to-end-prototype) | H9 measured; H13 holds on exp10, exp27 and exp28 |
-| **E3** | Routing, novelty and storage | Router tiers R0–R4; novelty score; precomputed fallbacks; experience store with full-text and vector search (local first, then cloud) | H12 measured; OOD detection reported on held-out scene variations; escalation never skipped on real profiles |
-| **E4** | Skill discovery (simulation only) | Coding-agent skill authoring loop (code as policy) in MuJoCo or Webots through PULSE; independent verifier; promotion through PR; optional EmbodiedSWE-Bench runs | H10 measured; verified-vs-claimed success gap reported (hack rate) |
-| **E5** | Spatial memory and cross-embodiment | Spatial memory per map frame; skill transfer Mock → MuJoCo → Webots e-puck; second adapter (ROS 2-native or a VLA server) | H11 measured; transfer success reported per embodiment pair with `env:` |
+| **E0** ✅ (this PR) | Research and design | Six reference papers verified and noted (P16–P21), related work (P22–P29), codebase and landscape studies, DeskWorld audit, architecture assessment, contracts, ADRs 0001–0002, hypotheses H8–H15, the embodied agent team | ADR 0001 accepted 2026-12-14; owner reviews the direction in this PR |
+| **E1** | Experience capture on DeskWorld | JSON Schemas for `SkillSpec` and `Experience`; `ExperienceRecorder` for the DeskWorld env wrapper (seam B) and for PULSE telemetry; pinned CXR commit + lock file; 13-task baselines re-run | H8 / EXP-D01: 100% of steps captured with UI events and desktop state; ground truth kept host-side; no CXR or PULSE file changed |
+| **E2** | Skill library on DeskWorld | Closed-loop DeskWorld primitives (`press`, `click`, `right_click`, `drag`) as `SkillSpec`s; composites for the 13 templates; ASPIRE-style verifier gate; `MemSkillsAgent` (seam A); PULSE `SkillPlanner` for the [smallest prototype](architecture-assessment.md#8-smallest-end-to-end-prototype) | H9 / EXP-D02; held-out-template split defined; H13 holds on PULSE exp10, exp27, exp28 |
+| **E3** | Routing, novelty and storage | Router tiers R0–R4; sub-goal-level novelty; DeskWorld hazard metrics; precomputed fallbacks; experience store with full-text and vector search (local first, then cloud) | H10 / EXP-D03 and H12 / EXP-D05 on held-out templates and `hard_test_ood`; escalation never skipped on real profiles |
+| **E4** | Skill discovery (simulation only) | Coding agents author DeskWorld skills (code as policy) with a defined hack audit (every UI change must come from a key or mouse event) and grading in a separate process; promotion through PR; optional EmbodiedSWE-Bench runs | Verified-vs-claimed gap and hack rate reported; EXP-D08 memory baselines |
+| **E5** | Spatial and cross-episode memory, PULSE in the loop | Device/widget layout memory; multi-episode DeskWorld split; PULSE-in-the-loop DeskWorld (adapter owned outside MemSkills); external check on RoboMME or MIKASA-Robo | H11 / EXP-D04, H14, H15 (null), H13 / EXP-D06 |
 
 Only E0 is done. Each later phase is a separate PR series with its own plan, tests and review, following the repo's branch rules.
 
@@ -52,7 +52,8 @@ Only E0 is done. Each later phase is a separate PR series with its own plan, tes
 Every experiment follows [research/experiments/](../../research/experiments/README.md): pinned model, harness and PULSE commit; ≥3 seeds; variance reported; negative results written up. Sim results are never reported as hardware results.
 
 ## 5. Benchmarks
-- **PULSE's own experiments** (runtime safety, long horizon, task diversity, VLA governance): the primary base, because they already measure what MemSkills must not break.
+- **DeskWorld** ([deskworld.md](deskworld.md), [ADR 0002](../adr/0002-deskworld-is-the-primary-testbed.md)): the primary testbed for every core component. Experiments EXP-D01–D08.
+- **PULSE's own experiments** (runtime safety, long horizon, task diversity, VLA governance): the safety base, because they already measure what MemSkills must not break.
 - **LIBERO** through PULSE's `PARGovernedEnv`: manipulation with a VLA policy.
 - **EmbodiedSWE-Bench** (P17): development-time skill authoring by coding agents, with hidden rubrics.
 - **SafeAgentBench** (P27): the semantic-hazard subset the router's risk check must catch before PULSE's physical checks.
