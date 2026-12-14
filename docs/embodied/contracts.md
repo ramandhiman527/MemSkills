@@ -46,7 +46,7 @@ evidence:                        # why this skill is trusted
   trace_refs: [exp://2026-12-14/task-7f3a]
 provenance:
   created_by: consolidator       # consolidator | coding-agent | human
-  approved_by: ramandhiman527    # required for status: validated
+  approved_by: <github-handle>   # required for status: validated
   source_pr: null
 risk_hint: medium                # informational only; PULSE Capability.risk is authoritative
 ```
@@ -95,7 +95,7 @@ At task end, one `kind: outcome` record:
 - Denials, modifications, escalations and failures are always recorded. They are the most useful data for learning and for safety audits.
 - `planner_reported_success` and `verified.passed` are separate fields (PULSE exp22 shows why).
 - Observations and images are stored by reference; image retention is off by default.
-- For DeskWorld, UI events, `Desktop.state()` and the expert's skill label are stored for verification and labelling only; they are never fed back to the agent as observations.
+- **Host-only fields.** For DeskWorld, UI events, `Desktop.state()`, `is_success` and the expert's skill label go in a separate `host_only` object (or a sidecar file). They are used to verify and label experiences only. The search index and every retrieval projection exclude `host_only`, so oracle data can never return to an agent as memory; a lint check will assert this once the schema exists.
 - Credentials and API keys are redacted before writing; `redactions` lists what was removed.
 
 ## 3. Memory model (store layout)
@@ -114,7 +114,7 @@ All MemSkills code uses PULSE's **public extension points as they exist at `fea3
 | PULSE extension point | MemSkills component | Contract |
 |---|---|---|
 | `par.core.planner.Planner` (`propose`, `reset`, `record_result`) | `SkillPlanner` (wraps any planner) | Returns registered capability names only. Abandons an active skill on any `success=False` result, including safety denials. Never raises where the wrapped planner would not. |
-| `par.core.decision.DecisionEngine` (`decide`) | `MemoryDecisionEngine` (optional, single-step reflex) | `confidence` is a retrieval score in [0, 1]; `skill_name=None` when unsure. Never raises. PULSE's `decision_confidence_threshold` decides use. |
+| `par.core.decision.DecisionEngine` (`decide`) | `MemoryDecisionEngine` (optional, single-step reflex) | `confidence` is a retrieval score in [0, 1]; `skill_name=None` when unsure. Never raises. Considers only `validated` skills whose `validity.env` and `profiles` match the current run; **off by default on real-robot profiles**. PULSE's `decision_confidence_threshold` decides use. A poisoned-memory case is part of EXP-E06 / EXP-D06. |
 | `par.telemetry.TelemetryLogger` (`log`) | `ExperienceRecorder` | Writes every event; forwards to the original logger; never blocks the control thread for more than a queue put. |
 | `par.evaluation.verifiers.GoalVerifier` | Outcome verification | Verdict comes from the environment, not from the planner. |
 | `par.core.skill.SkillRegistry.capabilities()` | Applicability check | Read-only. MemSkills never calls `register`. |

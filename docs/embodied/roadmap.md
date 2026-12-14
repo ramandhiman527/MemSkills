@@ -1,7 +1,7 @@
 # Embodied MemSkills: roadmap, metrics and experiments
 
-> **Status:** proposal, 2026-12-14. A parallel track to the main [ROADMAP.md](../../ROADMAP.md); it does not replace the coding-memory phases. Dates are not set until the owner approves the direction.
-> Primary testbed: **DeskWorld** ([deskworld.md](deskworld.md)). Design: [architecture-assessment.md](architecture-assessment.md) · Schemas: [contracts.md](contracts.md) · Hypotheses H8–H13: [research/hypotheses.md](../../research/hypotheses.md)
+> **Status:** 2026-12-14. A parallel track to the main [ROADMAP.md](../../ROADMAP.md); it does not replace the coding-memory phases. ADRs 0001 and 0002 are accepted; E1 starts once this design is merged.
+> Primary testbed: **DeskWorld** ([deskworld.md](deskworld.md)). Design: [architecture-assessment.md](architecture-assessment.md) · Schemas: [contracts.md](contracts.md) · Hypotheses H8–H15: [research/hypotheses.md](../../research/hypotheses.md)
 
 ## 1. Phases
 | Phase | Theme | Deliverables | Exit criteria |

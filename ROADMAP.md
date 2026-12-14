@@ -53,9 +53,9 @@ Each phase ships as a minor version, has exit criteria, and feeds the research t
 ---
 
 ## Embodied track · E0–E5 (proposed 2026-12-14)
-**Goal:** MemSkills as a memory-driven experience and skill layer for robot-use agents, beside the [PULSE](https://github.com/Anurag9Dhiman/Pulse) runtime. Memory and model confidence never bypass PULSE's runtime safety.
-- [x] **E0 Research and design:** six reference papers verified and noted (P16–P21), related work P22–P28, [architecture assessment](docs/embodied/architecture-assessment.md), [contracts](docs/embodied/contracts.md), [ADR 0001](docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md), H8–H13
-- [ ] **E1 Experience capture:** schemas + `ExperienceRecorder` for PULSE telemetry, no PULSE change
+**Goal:** MemSkills as a memory-driven experience and skill layer for robot-use agents, beside the [PULSE](https://github.com/Anurag9Dhiman/Pulse) runtime, with **DeskWorld** ([ComputerXRobot](https://github.com/Anurag9Dhiman/ComputerXRobot)) as the primary testbed ([ADR 0002](docs/adr/0002-deskworld-is-the-primary-testbed.md)). Memory and model confidence never bypass PULSE's runtime safety.
+- [x] **E0 Research and design:** six reference papers verified and noted (P16–P21), related work P22–P29, [pure-research studies](research/pure-research/README.md), [DeskWorld plan](docs/embodied/deskworld.md), [architecture assessment](docs/embodied/architecture-assessment.md), [contracts](docs/embodied/contracts.md), ADRs [0001](docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md) and [0002](docs/adr/0002-deskworld-is-the-primary-testbed.md), H8–H15, ten-agent embodied team
+- [ ] **E1 Experience capture on DeskWorld:** schemas + `ExperienceRecorder` at the DeskWorld env wrapper and for PULSE telemetry; pinned CXR commit; 13-task baselines re-run
 - [ ] **E2 Skill library:** `SkillPlanner`, consolidation, the smallest end-to-end prototype; safety-invariance suite
 - [ ] **E3 Routing and storage:** tiers R0–R4, novelty, fallbacks, cloud-backed experience store
 - [ ] **E4 Skill discovery (sim only):** coding agents author and verify skills; promotion by PR

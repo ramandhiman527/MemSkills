@@ -16,6 +16,6 @@
 | [../adr/0002-deskworld-is-the-primary-testbed.md](../adr/0002-deskworld-is-the-primary-testbed.md) | Why DeskWorld is the primary testbed (accepted) |
 | [../../research/pure-research/](../../research/pure-research/README.md) | Codebase studies (ASPIRE, EmbodiedSWE), DeskWorld audit, CoRL 2026 memory workshop, benchmark landscape |
 | [../agent-team.md](../agent-team.md#embodied-team) | The ten embodied subagents and when to use each |
-| [../../research/papers.md](../../research/papers.md#embodied-track-added-2026-12-14) | The six reference papers (P16–P21) and related work (P22–P28) |
+| [../../research/papers.md](../../research/papers.md#embodied-track-added-2026-12-14) | The six reference papers (P16–P21) and related work (P22–P29) |
 
-**Status:** design only. No embodied code exists yet; Phase E1 starts after the owner accepts this direction.
+**Status:** design only. No embodied code exists yet. ADRs 0001 and 0002 are accepted; Phase E1 starts once this design is merged.

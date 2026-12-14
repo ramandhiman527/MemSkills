@@ -5,7 +5,7 @@ Author/role: benchmark-engineer subagent. Read-only clone at `/home/user/ext/cxr
 
 Labels: **[D]** = demonstrated by the repo (file:line, a result file, or a command I ran). **[I]** = my inference from reading code. **[P]** = a proposal for MemSkills. All numbers are quoted as written in the named file. Where I derived a number from a result file, I say so.
 
-Note on sources: the benchmark-engineer role file points to `docs/embodied/deskworld.md`; that file does not exist on `docs/embodied-architecture` (only `README.md`, `architecture-assessment.md`, `contracts.md`, `roadmap.md`).
+Note on sources: this audit was written before `docs/embodied/deskworld.md` existed; that file now builds on it.
 
 ---
 
@@ -157,7 +157,7 @@ Hard tier (`BENCHMARK.md:441-453`):
 | **C. Gymnasium** | `gym.Wrapper` over `ComputerXRobot/*-v0` | Standard RL tooling; `info` already carries `ui_state`, `events`, `expected`, `metrics`. Nominal physics only (§1.4). |
 | **D. PULSE adapter** | PULSE `RobotInterface` (`get_observation`, `execute`) + `Planner`/`DecisionEngine`/`TelemetryLogger` | A `RobotInterface` whose `execute(Action)` runs a CXR **primitive** (`press_key(c)`, `click(widget, button)`, `drag_to(widget)`) via the scripted control law, and whose `get_observation` maps CXR obs to PULSE `Observation`. This puts PULSE's kernel and telemetry in the loop and lets MemSkills attach at PULSE's documented hooks. Per AGENTS.md rule 11 and contracts §4, **this adapter must not live in MemSkills code** (MemSkills may not execute robot actions); it belongs in PULSE, a third integration repo, or CXR, owned by those maintainers. |
 
-[P] The CXR task API already supplies what a skill planner needs: `Task.expectation()` gives the next sub-goal, and `ScriptedPolicy.skill` names the primitive being executed. A sequence of `(expected_char | click_target)` sub-goals is a natural skill decomposition for the 13 templates (e.g. `write_note` = `right-click editor:text` → `click menu:clear` → `press` × n).
+[P] The CXR task API already supplies what skill **decomposition and labelling** need, offline only and never readable by a planner at test time (AGENTS.md rule 14): `Task.expectation()` gives the next sub-goal, and `ScriptedPolicy.skill` names the primitive being executed. A sequence of `(expected_char | click_target)` sub-goals is a natural skill decomposition for the 13 templates (e.g. `write_note` = `click dock:editor` → `right-click editor:text` → `click menu:clear` → `press` × n).
 
 ---
 

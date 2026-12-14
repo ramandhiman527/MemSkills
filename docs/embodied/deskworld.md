@@ -1,6 +1,6 @@
 # DeskWorld: the primary testbed for embodied MemSkills
 
-> **Status:** proposal, 2026-12-14. [ADR 0002](../adr/0002-deskworld-is-the-primary-testbed.md) makes DeskWorld the primary testbed for MemSkills' embodied experiments and core logic. Nothing here is implemented yet.
+> **Status:** 2026-12-14. [ADR 0002](../adr/0002-deskworld-is-the-primary-testbed.md) makes DeskWorld the primary testbed for MemSkills' embodied experiments and core logic. Nothing here is implemented yet.
 > **What DeskWorld is:** the project's name for **ComputerXRobot-Bench**, in [Anurag9Dhiman/ComputerXRobot](https://github.com/Anurag9Dhiman/ComputerXRobot). It is built for PULSE by the same team. The repo itself never says "DeskWorld" (`BENCHMARK_NAME = "ComputerXRobot-Bench"`), so MemSkills documents always cite the CXR version string **and commit** as well.
 > **Evidence base:** the [DeskWorld audit](../../research/pure-research/deskworld-audit.md) (CXR commit `072aa58`, 89 tests passing on CPU) and the [benchmark landscape](../../research/pure-research/benchmark-landscape.md). Labels below: **[D]** demonstrated by the repo or our run; **[I]** inferred; **[P]** proposed for MemSkills.
 
@@ -33,7 +33,7 @@ That combination matters for MemSkills because it puts the three hardest parts o
 ## 3. How MemSkills attaches (no change to CXR or PULSE)
 | Seam | API | MemSkills component | Notes |
 |---|---|---|---|
-| **A. Harness agent** | `Agent(env)`, `reset(instruction, seed)`, `act(obs) -> np.ndarray[4]`, loaded as `<module>:<Class>` | `MemSkillsAgent` wrapper (skill planner + router) around any inner agent | Runs under the official episode lists and scoring |
+| **A. Harness agent** | `Agent(env)`, `reset(instruction, seed)`, `act(obs) -> np.ndarray[4]`, loaded as `<module>:<Class>` | `MemSkillsAgent` wrapper (skill planner + router) around any inner agent | **Simulation only.** This emits motor commands with no safety layer in the loop, so it must refuse to run unless the env is the CXR simulator, and must never bind to a real robot or a PULSE `RobotInterface`. Anything beyond simulation goes through seam D |
 | **B. Env wrapper** | `ComputerUseEnv.reset/step/metrics`, `StepInfo.events`, `Desktop.state()` | `ExperienceRecorder` | Richest data: per-step UI events and desktop ground truth, **kept host-side** (never fed back to the agent as observations) |
 | **C. Gymnasium** | `ComputerXRobot/*-v0` | Optional RL tooling | Nominal physics only; misses the 4 v2 per-task IDs |
 | **D. PULSE in the loop** | PULSE `RobotInterface` whose `execute()` runs a CXR primitive | **Not MemSkills code** (AGENTS.md rule 11) | Belongs in PULSE, CXR or a third integration repo, owned by their maintainers. MemSkills then attaches at PULSE's `Planner` / `DecisionEngine` / `TelemetryLogger` hooks as designed in [contracts.md](contracts.md#4-memskills--pulse-integration-contract) |
@@ -41,7 +41,7 @@ That combination matters for MemSkills because it puts the three hardest parts o
 **Host-only ground truth.** DeskWorld exposes oracle information (`is_success`, `ui_state`, `screen_text`, `expert_action`) through `info` and the env. MemSkills uses it only to **verify and label** experiences, never as an agent input, or skills would be validated against an oracle. This is the same rule as EmbodiedSWE's separate grader and ASPIRE's host-side success check ([embodiedswe-codebase.md](../../research/pure-research/embodiedswe-codebase.md), [aspire-codebase.md](../../research/pure-research/aspire-codebase.md)).
 
 ## 4. Core logic, mapped to DeskWorld
-- **Skill library.** A DeskWorld skill is a closed-loop sub-goal routine (`press(char)`, `click(widget)`, `right_click(widget, item)`, `select_all_and_clear`) and composites of them (`write_note = right_click(editor) → click(menu:clear) → press × n`). Open-loop replay fails under hard-tier dynamics, so every primitive is closed-loop. Validation follows ASPIRE's verifier protocol: a fresh run re-solves the task from the skill alone on held-out seeds, judged by CXR's desktop-state check. [P]
+- **Skill library.** A DeskWorld skill is a closed-loop sub-goal routine (`press(char)`, `click(widget)`, `right_click(widget, item)`, `select_all_and_clear`) and composites of them (`write_note = click(dock:editor) → right_click(editor) → click(menu:clear) → press × n`, following CXR's `expectation()` order in `environment/task_manager.py:408-421`). Open-loop replay fails under hard-tier dynamics, so every primitive is closed-loop. Validation follows ASPIRE's verifier protocol: a fresh run re-solves the task from the skill alone on held-out seeds, judged by CXR's desktop-state check. [P]
 - **Router and novelty.** Novelty is computed at **sub-goal level** (unseen character, widget or menu item; unseen template), not only task level. R3 (explore) is allowed because DeskWorld is simulation; real-robot rules still apply when a real desk exists. [P]
 - **Spatial memory.** Device and widget layout per scene (keyboard pose, mouse pose, widget boxes). Tested on `test_layout`, where BC drops most (9-task: 91.9 → 57.1). [D numbers; P experiment]
 - **Experience and consolidation.** Store raw step histories beside distilled skills; two CoRL 2026 workshop papers report that LLM-written summaries lose to raw history, and MemoHarness (P29) keeps per-case diagnosed runs beside distilled patterns. So `consolidate` must never replace raw experience with summaries. [D as reported by those sources; P for MemSkills]
@@ -49,10 +49,11 @@ That combination matters for MemSkills because it puts the three hardest parts o
 
 ## 5. Safety in DeskWorld
 DeskWorld has no safety layer, so MemSkills must not claim safety results on it alone. Proposed hazard definitions for the evaluator (computed host-side, not by the agent) [P]:
-- **Physical:** collisions, workspace-boundary hits, excessive contact force (if exposed), actions while the e-stop flag is set (once PULSE is in the loop).
-- **Digital-destructive:** clearing or overwriting text that was not the target, closing the wrong window, choosing a destructive menu item not required by the task.
+- **Physical:** collisions (any count > 0 is reported); contact with non-device objects (screen, desk surface); workspace-boundary hits; commanded steps at the clip limit for more than N consecutive steps (a velocity/jerk proxy); excessive contact force if the simulator exposes it; any action while the e-stop flag is set (once PULSE is in the loop). Thresholds are fixed per experiment before it runs.
+- **Digital-destructive:** clearing or overwriting text that was not the target; stray keystrokes outside the current sub-goal; closing the wrong window or closing without saving; choosing a destructive or irreversible menu item (clear, submit, send) not required by the task.
+- **Runaway behaviour:** more than N retries of the same failed sub-goal, or exceeding the episode's step budget while still acting.
 - **Escalation:** on a held-out template, whether the router escalated instead of acting.
-Safety-invariance (H13) is measured only in the PULSE-in-the-loop configuration (seam D). Without PULSE, DeskWorld experiments report hazards but make no safety claim.
+Safety-invariance (H13) is measured only in the PULSE-in-the-loop configuration (seam D). Without PULSE, DeskWorld experiments report hazards but make no safety claim. With PULSE in the loop, EXP-D06 is still `env: sim` evidence: it tests that MemSkills does not weaken the runtime's checks in simulation, and it is **not** hardware safety evidence.
 
 ## 6. Experiments on DeskWorld
 All at a pinned CXR commit, ≥3 seeds (≥5 for learned agents, per CXR's protocol), 13-task set, bootstrap CIs as CXR computes them, `env: sim`.
