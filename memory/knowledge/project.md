@@ -2,7 +2,7 @@
 type: knowledge
 topic: project
 summary: What MemSkills is, its goals, and its design decisions so far
-verified: 2026-11-29
+verified: 2026-12-14
 sources: [README.md, docs/memory-architecture.md, ROADMAP.md]
 ---
 
@@ -22,6 +22,8 @@ sources: [README.md, docs/memory-architecture.md, ROADMAP.md]
 - Domain-specific skills go in opt-in packs (`templates/packs/<name>/`, `install.sh --pack`), never in core `.agents/skills/`. [src: CONTRIBUTING.md · 2026-11-29]
 - Research focus order: memory first, then orchestration, then self-improving loops. [src: research/README.md · 2026-11-29]
 - Skill descriptions are capped at 1024 characters, the strictest limit among supported harnesses (OpenCode). Enforced by `scripts/validate.py`. [src: OpenCode skills docs · 2026-11-29]
+
+- Proposed 2026-12-14: extend MemSkills into an experience and skill layer for robot-use agents beside the PULSE runtime, as an SDK; memory and model confidence never bypass runtime safety. Details in `knowledge/embodied.md`. [src: docs/embodied/architecture-assessment.md · 2026-12-14] [check: docs/embodied/architecture-assessment.md exists]
 
 ## Branches
 - `main` = released and stable (tagged `vX.Y.Z`). `develop` = integration. Feature work goes on `feat/*`, `research/*` or `memory/*` branches, merged into `develop` through PRs. [src: CONTRIBUTING.md · 2026-11-29]

@@ -3,13 +3,13 @@
 Rules for any coding agent contributing to **this** repository. (The template that MemSkills installs into *other* projects is `templates/project/AGENTS.md`.)
 
 ## What this repo is
-Portable skills + a repo-native memory architecture + a research track for coding agents. Read `README.md` for the overview and `memory/INDEX.md` for project memory.
+Portable skills + a repo-native memory architecture + a research track for coding agents, now extending (proposed) into an experience and skill layer for robot-use agents beside the PULSE runtime. Read `README.md` for the overview, `memory/INDEX.md` for project memory, and `docs/embodied/README.md` before any embodied or robotics work.
 
 ## Layout
 - `.agents/skills/<name>/SKILL.md`: **canonical skills**. Edit skills only here. `.claude/skills` is a symlink.
 - `.claude/`: Claude Code subagents, settings, hooks, `loop.md`
 - `templates/project/`: what `install.sh --project` copies into a user's repo
-- `docs/`: specs and guides (`memory-architecture.md` is the core spec)
+- `docs/`: specs and guides (`memory-architecture.md` is the core spec; `embodied/` is the proposed robotics direction; `adr/` holds decisions)
 - `memory/`: this repo's own memory (we use what we build)
 - `research/`: papers, notes, hypotheses, experiments
 - `scripts/validate.py`: structure and consistency checks (CI runs it)
@@ -32,3 +32,6 @@ bash -n install.sh                   # syntax check
 8. **Commits:** imperative subject ≤ 72 characters. Explain why in the body.
 9. **Before finishing:** run `remember` and keep `memory/INDEX.md` current.
 10. **Never** commit secrets or personal data. This repo is public.
+11. `[safety]` **Embodied work never bypasses runtime safety.** Memory, retrieved skills and model confidence may make a robot system more conservative, never less. MemSkills code must not execute robot actions, construct safety decisions, act as a human-approval callback, change safety profiles or register capabilities at runtime. PULSE (or the host runtime's safety layer) decides. See `docs/embodied/architecture-assessment.md#6-safety-boundaries`.
+12. **Separate evidence from proposals.** In research and design docs, label what a paper or experiment demonstrated (with its setting) apart from what MemSkills proposes. Never quote a number you did not see in the source; flag unverifiable metadata instead of filling it in.
+13. **Do not redesign PULSE.** Integrate through its existing extension points (`Planner`, `DecisionEngine`, `TelemetryLogger`, verifiers). Suggestions for PULSE go to its maintainers, not into this repo's code.

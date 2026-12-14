@@ -5,7 +5,7 @@ MemSkills is both a toolkit and a research project. The toolkit is the hypothesi
 ## Central question
 > **Can a repo-native, agent-agnostic memory, made of plain files that any coding agent reads, measurably make coding agents better over time, and transfer what one agent learns to another?**
 
-## Three tracks (memory first)
+## Tracks (memory first)
 
 ### Track 1: Memory architecture (`MEM`), the current focus
 - **RQ1.1** Does a layered memory (rules + INDEX + on-demand knowledge/episodes) beat a single flat rules file of the same content, on success, tokens and repeat mistakes?
@@ -22,6 +22,13 @@ MemSkills is both a toolkit and a research project. The toolkit is the hypothesi
 - **RQ3.1** Can episodes be promoted to rules and skills automatically without quality drift, if gated by evals and human review?
 - **RQ3.2** Can skills be optimised against a task suite (reflective prompt evolution) and transfer across agents?
 - **RQ3.3** What are the failure modes: memory poisoning, over-anchoring on stale lessons, rule bloat?
+
+### Track 4: Embodied experience and skills (`EMB`, `SAFE`), proposed 2026-12-14
+Extends the memory question from coding agents to robots running on [PULSE](https://github.com/Anurag9Dhiman/Pulse). Design: [docs/embodied/architecture-assessment.md](../docs/embodied/architecture-assessment.md).
+- **RQ4.1** Can every robot step be captured as a verifiable experience record without slowing or changing the runtime?
+- **RQ4.2** Does a validated, retrievable skill library reduce planning cost and improve compositional generalisation on real task distributions?
+- **RQ4.3** Which memory types (episodic, semantic, procedural, spatial) pay for themselves on long-horizon robot tasks?
+- **RQ4.4** Can memory-driven routing and OOD escalation be added while runtime safety stays demonstrably independent of memory and model confidence?
 
 Hypotheses with predicted outcomes: [hypotheses.md](hypotheses.md).
 

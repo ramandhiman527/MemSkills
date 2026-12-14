@@ -52,12 +52,24 @@ Each phase ships as a minor version, has exit criteria, and feeds the research t
 
 ---
 
+## Embodied track · E0–E5 (proposed 2026-12-14)
+**Goal:** MemSkills as a memory-driven experience and skill layer for robot-use agents, beside the [PULSE](https://github.com/Anurag9Dhiman/Pulse) runtime. Memory and model confidence never bypass PULSE's runtime safety.
+- [x] **E0 Research and design:** six reference papers verified and noted (P16–P21), related work P22–P28, [architecture assessment](docs/embodied/architecture-assessment.md), [contracts](docs/embodied/contracts.md), [ADR 0001](docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md), H8–H13
+- [ ] **E1 Experience capture:** schemas + `ExperienceRecorder` for PULSE telemetry, no PULSE change
+- [ ] **E2 Skill library:** `SkillPlanner`, consolidation, the smallest end-to-end prototype; safety-invariance suite
+- [ ] **E3 Routing and storage:** tiers R0–R4, novelty, fallbacks, cloud-backed experience store
+- [ ] **E4 Skill discovery (sim only):** coding agents author and verify skills; promotion by PR
+- [ ] **E5 Spatial memory and cross-embodiment**
+Phases, milestones, metrics and experiments: [docs/embodied/roadmap.md](docs/embodied/roadmap.md). Runs in parallel with Phases 2–7; E1 starts only after the owner accepts the direction and ADR 0001.
+
 ## Focus right now (owner checklist)
 1. ✍️ Rewrite the **Why MemSkills** section of the README in your own words.
 2. 🧪 Install MemSkills into **one real product repo** and use `recall` → work → `remember` daily for 2 weeks.
 3. 📚 Send papers as you find them. Each one gets an ID, a note, and a link to a hypothesis.
 4. 🔍 If you use DeepSeek Harness or Prime Agent, report the skills folder that actually loads.
 5. ✅ ~~Decide the CLI language~~ → **TypeScript** (decided 2026-11-29).
+6. 🤖 Review the embodied direction ([docs/embodied/](docs/embodied/README.md)) and decide [ADR 0001](docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md): JSON Schema contracts + a Python adapter for PULSE, with the TypeScript CLI unchanged.
+7. 📄 Confirm LYRA's IEEE RA-L volume and DOI (P21) once IEEE Xplore shows them.
 
 ## How this roadmap changes
 Edited through PRs only; every change is noted in [CHANGELOG.md](CHANGELOG.md). Research results can and should reorder the phases.

@@ -1,8 +1,8 @@
 # Papers
 
-The bibliography for MemSkills. Every arXiv ID here was checked against arXiv before it was added: **verified 2026-11-29**.
+The bibliography for MemSkills. Every arXiv ID here was checked against arXiv before it was added: P01–P15 **verified 2026-11-29**, P16–P28 **verified 2026-12-14**. BibTeX for the embodied papers: [references.bib](references.bib).
 
-**Tracks:** `MEM` memory architecture · `ORC` multi-agent orchestration · `SELF` self-improving loops · `EVAL` evaluation
+**Tracks:** `MEM` memory architecture · `ORC` multi-agent orchestration · `SELF` self-improving loops · `EVAL` evaluation · `EMB` embodied skills and robot memory · `SAFE` physical AI safety
 **Status:** `queued` → `reading` → `noted` (has a note in [notes/](notes/)) → `applied` (shaped a MemSkills design or experiment)
 
 ## Seed list
@@ -25,6 +25,38 @@ The bibliography for MemSkills. Every arXiv ID here was checked against arXiv be
 | P14 | [LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory](https://arxiv.org/abs/2410.10813): Wu, Wang, Yu, et al. | 2024 | EVAL | Memory-ability taxonomy (extraction, temporal reasoning, updates, abstention) to adapt for coding agents | queued |
 | P15 | [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/abs/2405.15793): Yang, Jimenez, Wettig, et al. | 2024 | EVAL | Interface design matters as much as the model; also a source of coding task suites | queued |
 
+## Embodied track (added 2026-12-14)
+
+The six reference papers behind the [embodied architecture assessment](../docs/embodied/architecture-assessment.md). Each has a reading note in [notes/](notes/). Notes are written from the abstract, the publisher page and the project page; **full-text numbers that we did not see are not quoted**.
+
+| # | Paper | Year | Track | Why it matters for MemSkills | Status |
+|---|---|---|---|---|---|
+| P16 | [ASPIRE: Agentic /Skills Discovery for Robotics](https://arxiv.org/abs/2607.00272): Lu, Wu, Kou, et al. (NVIDIA, UMich, UIUC, UC Berkeley, CMU) · [project](https://research.nvidia.com/labs/gear/aspire/) · [code](https://github.com/NVlabs/ASPIRE) | 2026 | EMB | Continual skill discovery with closed-loop execution traces, debugging, a validated skill library and evolutionary search; skills reused across tasks and from sim to a real robot | noted |
+| P17 | [EmbodiedSWE: Coding Agents for Long-Horizon Dexterous Robotics](https://arxiv.org/abs/2609.27308): Shen, You, Liu, et al. · [project](https://embodiedswe.github.io/) · [code](https://github.com/EmbodiedSWE/EmbodiedSWE) | 2026 | EVAL | Agent-native benchmark with hidden rubrics and a measured hack rate; one verified solution becomes many diverse VLA training trajectories | noted |
+| P18 | [RoboMemory: A Brain-inspired Multi-memory Agentic Framework for Interactive Environmental Learning in Physical Embodied Systems](https://arxiv.org/abs/2508.01415): Lei, Cai, Yang, et al. | 2025 | MEM | Spatial, temporal, episodic and semantic memory in parallel, a dynamic spatial knowledge graph, and a closed-loop planner with a critic | noted |
+| P19 | [SkillMemo: Expert-guided Skill Memory Framework for Compositional Embodied Manipulation](https://arxiv.org/abs/2608.05970): Wang, Zhang, Wu, et al. | 2026 | EMB | Skills as retrievable key-value memory entries that guide a policy, for compositional and out-of-distribution generalisation | noted |
+| P20 | [Real-Time Out-of-Distribution Failure Prevention via Multi-Modal Reasoning (FORTRESS)](https://proceedings.mlr.press/v305/ganai25a.html): Ganai, Sinha, Agia, Morton, Di Lillo, Pavone · CoRL 2025, PMLR 305:283–308 · [arXiv:2505.10547](https://arxiv.org/abs/2505.10547) · [project](https://milanganai.github.io/fortress) | 2025 | SAFE | Slow reasoning ahead of time, fast fallback planning at runtime when a monitor fires; a template for OOD escalation that never waits on a slow model | noted |
+| P21 | [Robotic Ultra-Long-Horizon Manipulation Skills via Human-Guided Lifelong Code Generation (LYRA)](https://arxiv.org/abs/2509.18597): Meng, Sun, Fest, Yao, Li, Bing, Knoll · IEEE RA-L ([IEEE Xplore 11740144](https://ieeexplore.ieee.org/document/11740144/)) · [project](https://ghiara.github.io/LYRA/) · [code](https://github.com/Ghiara/LYRA) | 2025 / 2026 | EMB | Human-guided skill acquisition, lifelong extension without forgetting, and retrieval of skills from external memory; its memory ablation is direct evidence for a skill store | noted |
+
+**Verification flags**
+- P16: the arXiv v2 author list (16 names) and the project page's BibTeX (17 names, adds Max Fu) differ. We cite "Lu, Wu, Kou, et al." until the published version settles it.
+- P20: PMLR's abstract links an anonymised site (`submfort.github.io/fortress`); the authors' page is `milanganai.github.io/fortress`. Both point to the same paper.
+- P21: the arXiv PDF header says "IEEE Robotics and Automation Letters, preprint version, accepted September 2026" and IEEE Xplore lists the title as document 11740144. We could not read the Xplore page itself, so **volume, issue, pages and DOI are unconfirmed**. The arXiv v1/v2 title differs from the BibTeX title in the code repo ("Growing with Your Embodied Agent: …"). Update this row once the DOI is visible.
+
+## Embodied related work (verified 2026-12-14)
+
+Prior work the assessment compares against. Not yet noted.
+
+| # | Paper | Year | Track | Why it matters for MemSkills | Status |
+|---|---|---|---|---|---|
+| P22 | [Code as Policies: Language Model Programs for Embodied Control](https://arxiv.org/abs/2209.07753): Liang, Huang, Xia, et al. | 2022 | EMB | The code-as-policy paradigm that ASPIRE, LYRA and EmbodiedSWE build on; skills as programs over perception and control APIs | queued |
+| P23 | [Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners (KnowNo)](https://arxiv.org/abs/2307.01928): Ren, Dixit, Bodrova, et al. | 2023 | SAFE | Calibrated uncertainty (conformal prediction) to decide when to ask a human; a principled escalation trigger for the router | queued |
+| P24 | [Safety Guardrails for LLM-Enabled Robots (RoboGuard)](https://arxiv.org/abs/2503.07885): Ravichandran, Robey, Kumar, et al. | 2025 | SAFE | A guardrail PULSE already re-implements as a baseline (exp28); shows why safety must not trust the planner's world model | queued |
+| P25 | [AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents](https://arxiv.org/abs/2503.18666): Wang, Poskitt, Sun | 2025 | SAFE | Rule-based runtime enforcement; the second PULSE baseline (exp28) | queued |
+| P26 | [ReMEmbR: Building and Reasoning Over Long-Horizon Spatio-Temporal Memory for Robot Navigation](https://arxiv.org/abs/2409.13682): Anwar, Welsh, Biswas, et al. | 2024 | MEM | A concrete spatio-temporal memory design (captioned observations indexed by time and position) for the spatial layer | queued |
+| P27 | [SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents](https://arxiv.org/abs/2412.13178): Yin, Pang, Ding, et al. | 2024 | EVAL | Safety benchmark PULSE already maps (exp29); the semantic-hazard part is what the router's risk check must cover | queued |
+| P28 | [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246): Kim, Pertsch, Karamcheti, et al. | 2024 | EMB | An open VLA backbone; skills must be able to call a learned policy as well as a program | queued |
+
 ## Systems to study (not papers)
 | System | Why |
 |---|---|
@@ -32,6 +64,7 @@ The bibliography for MemSkills. Every arXiv ID here was checked against arXiv be
 | Prime Agent (Prime Intellect) | "Continual harness" that rewrites its own prompts, skills, memory and subagents mid-run |
 | Claude Code subagent memory | Per-agent `memory: project` directories, an existing example of role-scoped memory |
 | Agent Skills standard (agentskills.io) | The portability layer MemSkills builds on |
+| [PULSE](https://github.com/Anurag9Dhiman/Pulse) (Physical Agent Runtime, package `par`) | The runtime MemSkills integrates with: Observation → Agent → Skill → Safety → Action, with a Safety Kernel that MemSkills must never bypass. Audit: [docs/embodied/architecture-assessment.md](../docs/embodied/architecture-assessment.md#2-audit-memskills-and-pulse) |
 
 ## Adding a paper
 1. Add a row with the next `P##` ID, a verified link, the track, and **one line on why it matters for MemSkills**.

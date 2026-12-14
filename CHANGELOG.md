@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- **Embodied direction (proposed, design only):** `docs/embodied/` with an architecture assessment (audit of MemSkills and PULSE, research comparison separating demonstrated results from proposals, architecture, routing tiers R0–R4, safety invariants S1–S8, smallest end-to-end prototype), `contracts.md` (`SkillSpec`, `Experience` record, MemSkills ↔ PULSE integration contract) and `roadmap.md` (phases E0–E5, metrics, EXP-E01–E06). `docs/adr/0001` proposes an SDK beside PULSE, not a framework or harness.
+- **Six embodied reference papers** P16–P21 (ASPIRE, EmbodiedSWE, RoboMemory, SkillMemo, FORTRESS, LYRA), each verified and noted, plus related work P22–P28; `research/references.bib`; new tracks `EMB` and `SAFE`; RQ4.1–RQ4.4; hypotheses H8–H13. Flags: LYRA's IEEE volume/DOI unconfirmed; ASPIRE's author list differs between arXiv and its project page.
+- `AGENTS.md` rules 11–13: embodied work never bypasses runtime safety; separate evidence from proposals; integrate with PULSE without redesigning it. The robotics pack's `AGENTS.md` section gets the same runtime-safety rule.
 - **Memory Model v0.2: eight memory types**, each with a mechanism that keeps it honest (`docs/memory-architecture.md`):
   - working (`notes/now.md`)
   - session (`notes/sessions/`, git-ignored)
