@@ -77,6 +77,9 @@ Robot software adds a physical world that can't be undone. The robotics pack (`-
 - Calibration and maintenance are follow-ups with `when:` and `changed: config/**` triggers.
 - `ros2.md` lists the ROS 1 habits models carry into ROS 2.
 
+### Embodied extension (proposed)
+For robot-use agents running on a runtime such as PULSE, [docs/embodied/architecture-assessment.md](embodied/architecture-assessment.md#44-memory-model-embodied-extension-of-mmm-v02) proposes a ninth type, **spatial memory (M9)**: a derived scene graph per robot and map frame. It also proposes an experience store for raw robot steps, separate from curated memory in git. Spatial memory is advisory to planners and is never used by the safety layer. Not part of the v0.2 spec until it is implemented and tested.
+
 ## The INDEX: progressive disclosure for memory
 `memory/INDEX.md` is the only memory file loaded every session besides `AGENTS.md`. It lists each knowledge file and recent episode as **one line: path, then what's in it, then when to read it**. It stays under ~60 lines. The agent reads the map, opens only what the task needs, and saves the tokens it would have spent loading everything.
 

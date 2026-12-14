@@ -2,12 +2,12 @@
 
 # MemSkills
 
-**Skills + memory + research for coding agents.**
-One set of plain-markdown skills and a layered, repo-native memory that 10 coding agents can read, so your agents stop starting from zero every session.
+**Skills + memory + research for coding agents, extending toward robots.**
+One set of plain-markdown skills and a layered, repo-native memory that 10 coding agents can read, so your agents stop starting from zero every session. Next (proposed): the same memory and skills as an experience layer for robot-use agents running on the [PULSE](https://github.com/Anurag9Dhiman/Pulse) runtime, measured on **DeskWorld**, where a robot arm uses a computer through a physical keyboard and mouse.
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![agents](https://img.shields.io/badge/agents-10-purple) ![skills](https://img.shields.io/badge/skills-20-orange) ![status](https://img.shields.io/badge/status-research%20preview-yellow)
 
-[Quickstart](#quickstart) · [Why](#why-memskills) · [Memory model](#the-memory-model) · [Agents](#works-with-10-coding-agents) · [Skills](#skills) · [Checklist](#what-it-can-do-today) · [Roadmap](#roadmap) · [Research](#research)
+[Quickstart](#quickstart) · [Why](#why-memskills) · [Memory model](#the-memory-model) · [Agents](#works-with-10-coding-agents) · [Skills](#skills) · [Checklist](#what-it-can-do-today) · [Embodied direction](#embodied-direction-proposed) · [Roadmap](#roadmap) · [Research](#research)
 
 </div>
 
@@ -105,7 +105,7 @@ Opt-in, domain-specific skills and memory templates, kept out of the core instal
 
 The robotics pack also adds `ros2.md`, `hardware.md` and `sim-to-real.md` knowledge templates, and an AGENTS.md section ("sim before hardware; agents never run code on the real robot").
 
-**Subagents** (Claude Code, [`.claude/agents/`](.claude/agents/)): `explorer` · `worker` · `researcher` (Sonnet, medium) · `plan-reviewer` (Opus, high) · `verifier` · `simplifier`. How the model team works: [docs/agent-team.md](docs/agent-team.md).
+**Subagents** (Claude Code, [`.claude/agents/`](.claude/agents/)): `explorer` · `worker` · `researcher` (Sonnet, medium) · `plan-reviewer` (Opus, high) · `verifier` · `simplifier`. Embodied team: `product-architect` · `robotics-researcher` · `memory-engineer` · `skill-engineer` · `decision-engineer` · `integration-engineer` · `safety-reviewer` · `test-engineer` · `benchmark-engineer` · `code-reviewer`. How the model team works: [docs/agent-team.md](docs/agent-team.md).
 
 ## What it can do today
 **v0.1.0, released 2026-11-29**
@@ -118,6 +118,7 @@ The robotics pack also adds `ros2.md`, `hardware.md` and `sim-to-real.md` knowle
 - [x] Project templates: `AGENTS.md`, `CLAUDE.md`, `memory/`, `notes/`
 - [x] This repo uses its own memory (`memory/`)
 - [x] Research track: 15 verified seed papers, 7 falsifiable hypotheses, experiment protocol
+- [x] Embodied research and design (proposed direction): 15 verified papers (P16–P30), codebase and landscape studies, DeskWorld audit, architecture assessment, contracts, ADRs 0001–0002, hypotheses H8–H15, ten embodied subagents
 - [x] CI: skill/agent/memory validation, link check, shellcheck, installer smoke test, secret scan
 - [x] Prerequisite checker (`scripts/doctor.sh`)
 - [x] Eight memory types, each with a robustness mechanism; `memory/lint.py` in every project (Unreleased)
@@ -131,6 +132,20 @@ The robotics pack also adds `ros2.md`, `hardware.md` and `sim-to-real.md` knowle
 - [ ] Benchmark task suite and first experiment results
 - [ ] Verified skill paths for DeepSeek Harness and Prime Agent
 
+## Embodied direction (proposed)
+> Design only, 2026-12-14. Nothing below is implemented yet. Start at **[docs/embodied/](docs/embodied/README.md)**.
+
+MemSkills is evolving into a portable, memory-driven intelligence and orchestration layer for embodied AI. A robot receives a task; MemSkills retrieves or develops a capability; **PULSE executes it safely**; the verified experience is stored, consolidated and reused across tasks and robots.
+
+- **Testbed: DeskWorld** ([ComputerXRobot](https://github.com/Anurag9Dhiman/ComputerXRobot)). A MuJoCo arm types and clicks on a physical keyboard and mouse to use a simulated desktop, and success is checked from the desktop's state. Robot computer use is not new on its own: [ROSWorld](https://arxiv.org/abs/2611.27467) (Nov 2026) has a simulated robot drive a live desktop. What MemSkills targets on DeskWorld is memory across episodes, reusable skills and runtime safety, which ROSWorld's abstract does not cover. Every experiment and core component is designed against it ([deskworld.md](docs/embodied/deskworld.md), [ADR 0002](docs/adr/0002-deskworld-is-the-primary-testbed.md)).
+- **Routing:** cheapest tier the evidence supports: known skill → retrieve and adapt → compose → explore in simulation → escalate to a stronger model, simulation or a human.
+- **Skills and memory:** versioned `SkillSpec`s with evidence and human-approved promotion; episodic, semantic, procedural and a new spatial memory type.
+- **Experience layer:** every PULSE step (including denials) captured as a verifiable record, then consolidated offline.
+- **Interoperability:** an SDK of schemas and adapters, PULSE first; not a framework or a second runtime ([ADR 0001](docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md), accepted: JSON Schema contracts + a Python adapter for PULSE).
+- **Safety principle:** memory, retrieved skills and model confidence **never** bypass runtime safety. Every physical action goes through PULSE's Safety Kernel and escalation path; MemSkills can only make the system more conservative.
+
+Grounded in six reference papers, each verified and noted: ASPIRE, EmbodiedSWE, RoboMemory, SkillMemo, FORTRESS, LYRA ([P16–P21](research/papers.md#embodied-track-added-2026-12-14)), plus code-level studies of ASPIRE and EmbodiedSWE, the CoRL 2026 memory workshop and the benchmark landscape ([research/pure-research/](research/pure-research/README.md)). Ten embodied subagents (product-architect, robotics-researcher, memory-, skill-, decision- and integration-engineer, safety-reviewer, test-engineer, benchmark-engineer, code-reviewer) live in `.claude/agents/` ([team](docs/agent-team.md#embodied-team)). The assessment separates what those papers demonstrated from what MemSkills proposes. Phases E0–E5: [docs/embodied/roadmap.md](docs/embodied/roadmap.md).
+
 ## Roadmap
 | Phase | Version | Theme | Headline deliverables |
 |---|---|---|---|
@@ -141,16 +156,17 @@ The robotics pack also adds `ros2.md`, `hardware.md` and `sim-to-real.md` knowle
 | 5 | v0.5 | Self-improving | Eval-gated skill and rule promotion; skill optimisation against the task suite |
 | 6 | v0.6 | Orchestration research | Model-team routing studies (cost vs quality), cross-agent handoff |
 | 7 | v1.0 | Stable | Memory Spec v1.0, plugin packages, technical report |
+| E0–E5 | parallel track | Embodied on DeskWorld (proposed) | E0 ✅ research and design · E1 experience capture · E2 skill library + PULSE adapter · E3 routing, novelty, cloud store · E4 sim skill discovery · E5 spatial memory, cross-embodiment ([details](docs/embodied/roadmap.md)) |
 
 Details, exit criteria and what to focus on next: **[ROADMAP.md](ROADMAP.md)** · What changed: **[CHANGELOG.md](CHANGELOG.md)**
 
 ## Research
 **Central question:** *Can repo-native, agent-agnostic memory measurably improve coding agents over time, and carry lessons from one agent to another?*
 
-Three tracks, memory first: **MEM** memory architecture · **ORC** multi-agent orchestration · **SELF** self-improving loops.
+Tracks, memory first: **MEM** memory architecture · **ORC** multi-agent orchestration · **SELF** self-improving loops · **EMB/SAFE** embodied experience and skills, with physical safety (proposed).
 - [research/README.md](research/README.md): research questions and method
-- [research/papers.md](research/papers.md): bibliography (15 seed papers, each verified)
-- [research/hypotheses.md](research/hypotheses.md): H1–H7
+- [research/papers.md](research/papers.md): bibliography (30 papers, each verified; P16–P21 are the embodied reference papers) · [references.bib](research/references.bib) · [pure-research/](research/pure-research/README.md)
+- [research/hypotheses.md](research/hypotheses.md): H1–H15
 - [research/experiments/](research/experiments/README.md): protocol and planned experiments
 
 Adding a paper: share the link with any agent in this repo and run `add-paper`.
@@ -160,6 +176,7 @@ Adding a paper: share the link with any agent in this repo and run `add-paper`.
 - **Teams** that want agent rules, lessons and workflows reviewed in PRs like code.
 - **Open-source maintainers** who want contributors' agents to follow the same conventions.
 - **Researchers** studying agent memory, skill learning or orchestration, with a ready-made testbed.
+- **Robotics teams** (proposed direction) who want robot experience captured, verified and reused, without touching their runtime's safety layer.
 - **Learners** who want to see how professionals structure work with AI.
 
 ## Repository layout
@@ -169,7 +186,7 @@ MemSkills/
 ├── .agents/rules/         Antigravity rule → AGENTS.md
 ├── .claude/               Claude Code: skills symlink, 6 subagents, settings, hooks, loop.md
 ├── .gemini/               Gemini CLI: loads AGENTS.md
-├── docs/                  memory-architecture (spec) · agents/ · agent-team · loops · lessons
+├── docs/                  memory-architecture (spec) · embodied/ (proposed) · adr/ · agents/ · agent-team · loops · lessons
 ├── memory/                MemSkills' own memory (INDEX, knowledge, episodes)
 ├── research/              papers · notes · hypotheses · experiments · reading log
 ├── templates/project/     what install.sh copies into your projects
