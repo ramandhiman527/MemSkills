@@ -26,3 +26,8 @@ __pycache__/
 .venv/
 coverage/
 .ruff_cache/
+
+# MemSkills: session logs and derived caches are local (see docs/memory-architecture.md)
+notes/sessions/*
+!notes/sessions/README.md
+memory/.cache/

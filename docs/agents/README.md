@@ -34,7 +34,9 @@ One source of truth, read by every agent:
 | `$ARGUMENTS` | Claude Code; Kimi Code has its own named args. Other agents read it as "the user's input". |
 | Subagents (`.claude/agents/`) | Claude Code format. Other agents: reuse the body as a role prompt. |
 | Hooks, permissions (`.claude/settings.json`) | Claude Code only. `.claude/hooks/format.sh` is plain bash you can reuse. |
-| `memory/` files | ✅ everywhere (plain markdown) |
+| `memory/` and `notes/` files (all memory types) | ✅ everywhere (plain markdown) |
+| `memory/lint.py` (memory checks, `--due`) | ✅ everywhere with Python 3; stdlib only |
+| Memory hooks (`.claude/hooks/memory.sh`: `SessionStart`, `PreCompact`, `SessionEnd`) | Claude Code only. Other agents do the same steps from `AGENTS.md`: run `lint.py --due` at the start, keep `notes/now.md` current, log the session. The script is plain bash you can wire into another agent's hooks. |
 
 ---
 
