@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- `docs/security-review.md`: security surface of the repo (it has no authentication code), a register of open PRs #2-#4 with review findings and merge status, and a prioritised task list. `docs/reviews/0001-hook-newline-fix.patch`: tested fix for a Low finding in PR #4.
 - **Memory Model v0.2: eight memory types**, each with a mechanism that keeps it honest (`docs/memory-architecture.md`):
   - working (`notes/now.md`)
   - session (`notes/sessions/`, git-ignored)
