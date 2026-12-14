@@ -219,7 +219,7 @@ Run:
 Exit criteria: planner calls per completed task drop; verified success unchanged; PULSE denials identical with and without MemSkills; all steps recorded; no PULSE file changed. This is Phase E1–E2 in [roadmap.md](roadmap.md).
 
 ## 9. Risks and open questions
-- **Language split.** The owner decided the `memskills` CLI is TypeScript (2026-11-29). PULSE is Python and the adapter must run in-process. [ADR 0001](../adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md) proposes JSON Schema as the shared contract and a Python adapter; this needs the owner's decision.
+- **Language split.** The owner decided the `memskills` CLI is TypeScript (2026-11-29). PULSE is Python and the adapter must run in-process. [ADR 0001](../adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md), accepted 2026-12-14, resolves this: JSON Schema is the shared contract, the PULSE adapter is Python, and the TypeScript CLI stays.
 - **Who owns which repo.** PULSE is maintained separately. Any PULSE-side change suggested in [Section 2.3](#23-gaps) is a conversation with its maintainers, not part of this plan.
 - **Cloud storage.** Choice of object store and index (for example S3-compatible storage + Postgres with full-text and vector search) is deferred to Phase E3, after local JSONL proves the schema.
 - **Evaluation realism.** Mock and sim results must never be reported as hardware results; every metric carries `env:`.

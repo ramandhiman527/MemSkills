@@ -1,6 +1,6 @@
 # ADR 0001: Embodied MemSkills is an SDK beside PULSE, not a framework or harness
 
-- **Status:** proposed (needs the owner's decision)
+- **Status:** accepted by the owner, 2026-12-14
 - **Date:** 2026-12-14
 - **Context docs:** [docs/embodied/architecture-assessment.md](../embodied/architecture-assessment.md), [docs/embodied/contracts.md](../embodied/contracts.md)
 
@@ -15,7 +15,7 @@ The owner decided on 2026-11-29 that the `memskills` CLI and `memskills-mcp` ser
 3. **Framework**: MemSkills owns the control flow and calls PULSE. Competes with PULSE's runtime and puts MemSkills on the safety-critical path.
 4. **Standalone harness**: MemSkills runs robots itself. Duplicates PULSE and every coding harness.
 
-## Decision (proposed)
+## Decision
 Option 2, an SDK:
 - **JSON Schema** files (`schemas/embodied/`) are the source of truth for `SkillSpec` and `Experience`, so the TypeScript CLI and a Python adapter validate the same data.
 - A **Python adapter package** (`memskills-pulse`) implements PULSE's existing extension points: `Planner`, `DecisionEngine`, `TelemetryLogger`. It runs in-process with PULSE.

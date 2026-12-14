@@ -140,7 +140,7 @@ MemSkills is evolving into a portable, memory-driven intelligence and orchestrat
 - **Routing:** cheapest tier the evidence supports: known skill → retrieve and adapt → compose → explore in simulation → escalate to a stronger model, simulation or a human.
 - **Skills and memory:** versioned `SkillSpec`s with evidence and human-approved promotion; episodic, semantic, procedural and a new spatial memory type.
 - **Experience layer:** every PULSE step (including denials) captured as a verifiable record, then consolidated offline.
-- **Interoperability:** an SDK of schemas and adapters, PULSE first; not a framework or a second runtime ([ADR 0001](docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md)).
+- **Interoperability:** an SDK of schemas and adapters, PULSE first; not a framework or a second runtime ([ADR 0001](docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md), accepted: JSON Schema contracts + a Python adapter for PULSE).
 - **Safety principle:** memory, retrieved skills and model confidence **never** bypass runtime safety. Every physical action goes through PULSE's Safety Kernel and escalation path; MemSkills can only make the system more conservative.
 
 Grounded in six reference papers, each verified and noted: ASPIRE, EmbodiedSWE, RoboMemory, SkillMemo, FORTRESS, LYRA ([P16–P21](research/papers.md#embodied-track-added-2026-12-14)). The assessment separates what those papers demonstrated from what MemSkills proposes. Phases E0–E5: [docs/embodied/roadmap.md](docs/embodied/roadmap.md).

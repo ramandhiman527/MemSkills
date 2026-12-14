@@ -29,6 +29,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - `recall`, `remember`, `consolidate` and `update-rules` cover the new memory types. The project `AGENTS.md` Memory section now spells out the loop for every agent.
 
 ### Decided
+- Embodied MemSkills is an SDK beside PULSE: JSON Schema contracts, a Python adapter for PULSE, TypeScript CLI unchanged (ADR 0001, 2026-12-14).
 - `memskills` CLI (Phase 2) will be written in TypeScript.
 
 ## [0.1.0] - 2026-11-29

@@ -8,7 +8,7 @@ sources: [docs/embodied/architecture-assessment.md, docs/embodied/contracts.md, 
 
 ## Direction (proposed, not yet accepted by the owner)
 - MemSkills is extending into an experience and skill layer for robot-use agents, beside the PULSE runtime. Design only; no embodied code yet. [src: docs/embodied/README.md · 2026-12-14] [check: docs/embodied/README.md contains "design only"]
-- Proposed form: an SDK (JSON Schema contracts + a thin Python adapter for PULSE + tools), not a framework or harness. Pending owner decision in ADR 0001. [src: docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md · 2026-12-14] [check: docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md contains "proposed"]
+- Decided form: an SDK (JSON Schema contracts + a thin Python adapter for PULSE + tools), not a framework or harness; the TypeScript CLI decision stands. Owner decision. [src: docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md · 2026-12-14] [check: docs/adr/0001-embodied-memskills-is-an-sdk-beside-pulse.md contains "accepted"]
 
 ## Safety principle
 - Memory, retrieved skills and model confidence never bypass runtime safety. MemSkills never executes robot actions, constructs safety decisions, acts as the human-approval callback, changes profiles or registers capabilities at runtime. [src: AGENTS.md rule 11 · 2026-12-14] [check: AGENTS.md contains "Embodied work never bypasses runtime safety"]

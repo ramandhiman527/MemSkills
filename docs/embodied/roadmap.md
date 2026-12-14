@@ -6,7 +6,7 @@
 ## 1. Phases
 | Phase | Theme | Deliverables | Exit criteria |
 |---|---|---|---|
-| **E0** ✅ (this PR) | Research and design | Six reference papers verified and noted (P16–P21), related work (P22–P28), architecture assessment, contracts, ADR 0001, hypotheses H8–H13 | Owner reviews and accepts or amends the direction and ADR 0001 |
+| **E0** ✅ (this PR) | Research and design | Six reference papers verified and noted (P16–P21), related work (P22–P28), architecture assessment, contracts, ADR 0001, hypotheses H8–H13 | ADR 0001 accepted 2026-12-14; owner reviews the direction in this PR |
 | **E1** | Experience capture | JSON Schemas for `SkillSpec` and `Experience`; `memskills-pulse` package with `ExperienceRecorder`; fixtures recorded from `par demo` and PULSE exp19/exp21 | H8: 100% of steps captured (including denials); ≤1 ms p95 added per step; no PULSE file changed |
 | **E2** | Skill library and retrieval | `SkillPlanner`, `MemoryDecisionEngine`, consolidation script, `SkillSpec` lint; the [smallest prototype](architecture-assessment.md#8-smallest-end-to-end-prototype) | H9 measured; H13 holds on exp10, exp27 and exp28 |
 | **E3** | Routing, novelty and storage | Router tiers R0–R4; novelty score; precomputed fallbacks; experience store with full-text and vector search (local first, then cloud) | H12 measured; OOD detection reported on held-out scene variations; escalation never skipped on real profiles |
