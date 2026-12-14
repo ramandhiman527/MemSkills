@@ -94,6 +94,15 @@ All live in [`.agents/skills/`](.agents/skills/). Invoke as `/name` (Claude Code
 | `/query-data` | A metrics question answered from your DB or analytics, read-only | 🚀 Product |
 | `/add-paper` | Add a research paper to this repo's research track (repo-only) | 🔬 Research |
 
+### Packs
+Opt-in, domain-specific skills and memory templates, kept out of the core install: `./install.sh --project <path> --pack <name>`.
+
+| Skill | Use it when | Pack |
+|---|---|---|
+| `/launch-sim` | Robot code changed: build, launch the sim, health-check topics, record a bag, report | 🤖 [robotics](templates/packs/robotics/README.md) |
+
+The robotics pack also adds `ros2.md`, `hardware.md` and `sim-to-real.md` knowledge templates, and an AGENTS.md section ("sim before hardware; agents never run code on the real robot").
+
 **Subagents** (Claude Code, [`.claude/agents/`](.claude/agents/)): `explorer` · `worker` · `researcher` (Sonnet, medium) · `plan-reviewer` (Opus, high) · `verifier` · `simplifier`. How the model team works: [docs/agent-team.md](docs/agent-team.md).
 
 ## What it can do today
@@ -159,6 +168,7 @@ MemSkills/
 ├── memory/                MemSkills' own memory (INDEX, knowledge, episodes)
 ├── research/              papers · notes · hypotheses · experiments · reading log
 ├── templates/project/     what install.sh copies into your projects
+├── templates/packs/       opt-in domain packs (robotics), installed with --pack
 ├── scripts/               validate.py · doctor.sh
 ├── install.sh             multi-agent installer
 ├── AGENTS.md / CLAUDE.md  rules for agents working on this repo

@@ -2,7 +2,8 @@
 """MemSkills repo validator. Run before every commit; CI runs it on every PR.
 
 Checks:
-  1. Every skill in .agents/skills/<dir>/SKILL.md has valid frontmatter:
+  1. Every skill in .agents/skills/<dir>/SKILL.md, and in each pack's
+     templates/packs/<pack>/.agents/skills/<dir>/SKILL.md, has valid frontmatter:
      name == dir, kebab-case, description present and <= 1024 chars (portable limit).
   2. Dynamic `!` command lines in skills include a fallback (`||`) so they can't abort the skill.
   3. Every subagent in .claude/agents/*.md has name, description and model.
@@ -64,11 +65,14 @@ def parse_frontmatter(text: str, where: str) -> dict:
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
-def check_skills() -> list[str]:
+def pack_skill_dirs() -> list[Path]:
+    return sorted((ROOT / "templates" / "packs").glob("*/.agents/skills"))
+
+
+def check_skills(sdir: Path = ROOT / ".agents" / "skills") -> list[str]:
     names = []
-    sdir = ROOT / ".agents" / "skills"
     if not sdir.is_dir():
-        err(".agents/skills/ not found")
+        err(f"{sdir.relative_to(ROOT)}/ not found")
         return names
     for d in sorted(p for p in sdir.iterdir() if p.is_dir()):
         f = d / "SKILL.md"
@@ -114,14 +118,16 @@ def check_symlink() -> None:
         err(f".claude/skills points to {os.readlink(link)}, expected ../.agents/skills")
 
 
-def check_readme(skills: list[str]) -> None:
+def check_readme(skills: list[str], pack_skills: list[str]) -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     listed = set(re.findall(r"^\|\s*`/([a-z0-9-]+)`", readme, flags=re.M))
-    for s in skills:
+    for s in skills + pack_skills:
         if s not in listed:
             err(f"README.md: skill '{s}' missing from the skills table (row starting with | `/{s}`)")
-    for s in sorted(listed - set(skills)):
-        err(f"README.md: lists '/{s}' but .agents/skills/{s}/ does not exist")
+    for s in sorted(listed - set(skills) - set(pack_skills)):
+        err(f"README.md: lists '/{s}' but no .agents/skills/{s}/ exists, in core or a pack")
+    for s in sorted(set(skills) & set(pack_skills)):
+        err(f"skill '{s}' exists in core and in a pack; the installer would skip one")
 
 
 def check_json() -> None:
@@ -259,9 +265,10 @@ def check_index(found: Found) -> None:
 
 def main() -> int:
     skills = check_skills()
+    pack_skills = [s for d in pack_skill_dirs() for s in check_skills(d)]
     check_agents()
     check_symlink()
-    check_readme(skills)
+    check_readme(skills, pack_skills)
     check_json()
     check_links()
     check_memory()
@@ -269,7 +276,8 @@ def main() -> int:
         print(f"warn  {w}")
     for e in errors:
         print(f"FAIL  {e}")
-    print(f"\n{len(skills)} skills · {len(errors)} errors · {len(warnings)} warnings")
+    packs = f" (+{len(pack_skills)} in packs)" if pack_skills else ""
+    print(f"\n{len(skills)} skills{packs} · {len(errors)} errors · {len(warnings)} warnings")
     return 1 if errors else 0
 
 

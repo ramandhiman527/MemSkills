@@ -7,8 +7,9 @@ This is MemSkills' own memory. The project uses the system it builds.
 - [knowledge/agent-compatibility.md](knowledge/agent-compatibility.md): Where each of the 10 target agents reads rules, skills and memory, with sources (verified 2026-11-29)
 
 ## Recent episodes (latest 15)
+- [episodes/2026-11-29-robotics-pack.md](episodes/2026-11-29-robotics-pack.md): Added opt-in packs (install.sh --pack) and a robotics pack with the launch-sim skill and ROS 2 memory templates
 - [episodes/2026-11-29-memory-index-checks.md](episodes/2026-11-29-memory-index-checks.md): validate.py now checks INDEX.md matches the memory files, plus type, date and naming checks
 - [episodes/2026-11-29-bootstrap.md](episodes/2026-11-29-bootstrap.md): Created MemSkills from agentic-build-kit; designed the memory model; seeded research; wired 10 agents
 
 ## Stats
-2 knowledge files · 2 episodes (2 unconsolidated) · last consolidated: never
+2 knowledge files · 3 episodes (3 unconsolidated) · last consolidated: never
