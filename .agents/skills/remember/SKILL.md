@@ -33,7 +33,7 @@ agent: <which harness and model did the work>
 Keep it under 40 lines. Write facts, not narration.
 
 ## 3. Update the map
-Add one line to the "Recent episodes" section of `memory/INDEX.md`: `- [episodes/<file>](episodes/<file>): <summary>`. Keep only the latest 15 there; older ones stay findable by search.
+Add one line to the "Recent episodes" section of `memory/INDEX.md`: `- [episodes/<file>](episodes/<file>): <summary>`. Keep only the latest 15 there; older ones stay findable by search. Bump the episode and unconsolidated counts on the Stats line.
 
 ## 4. Promote right away if it's obvious
 A lesson that is clearly a rule ("never X", "always Y") → run `/update-rules` now. Otherwise leave it for `/consolidate`.
