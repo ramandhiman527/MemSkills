@@ -8,6 +8,7 @@ This is MemSkills' own memory. The project uses the system it builds.
 - [knowledge/agent-compatibility.md](knowledge/agent-compatibility.md): Where each of the 10 target agents reads rules, skills and memory, with sources (verified 2026-11-29)
 
 ## Recent episodes (latest 15)
+- [episodes/2026-12-14-research-tracker.md](episodes/2026-12-14-research-tracker.md): Built the eight-sheet research and development tracker workbook, re-verified status against code, and found ROSWorld as prior art for robot computer use
 - [episodes/2026-12-14-deskworld-recentre.md](episodes/2026-12-14-deskworld-recentre.md): Re-centred embodied MemSkills on DeskWorld, studied ASPIRE/EmbodiedSWE code and new references, and added the ten-agent embodied team
 - [episodes/2026-12-14-embodied-architecture.md](episodes/2026-12-14-embodied-architecture.md): Researched six embodied papers, audited MemSkills and PULSE, and proposed the embodied architecture, contracts and roadmap (design only)
 - [episodes/2026-11-29-eight-memory-types.md](episodes/2026-11-29-eight-memory-types.md): Memory Model v0.2, eight memory types with robustness checks; memory/lint.py in every project; Claude memory hooks; robotics coverage
@@ -16,4 +17,4 @@ This is MemSkills' own memory. The project uses the system it builds.
 - [episodes/2026-11-29-bootstrap.md](episodes/2026-11-29-bootstrap.md): Created MemSkills from agentic-build-kit; designed the memory model; seeded research; wired 10 agents
 
 ## Stats
-3 knowledge files · 6 episodes (6 unconsolidated) · last consolidated: never
+3 knowledge files · 7 episodes (7 unconsolidated) · last consolidated: never

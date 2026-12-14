@@ -48,6 +48,7 @@ Hypotheses with predicted outcomes: [hypotheses.md](hypotheses.md).
 | [pure-research/](pure-research/README.md) | Codebase, dataset, workshop and benchmark-landscape studies with gap analyses |
 | [references.bib](references.bib) | BibTeX for the embodied papers and resources |
 | [reading-log.md](reading-log.md) | A dated log of what was read and what changed because of it |
+| [MemSkills-Research-Tracker.xlsx](MemSkills-Research-Tracker.xlsx) | One workbook: project overview, codebase audit, roadmap, papers, novelty and gaps, GitHub baselines, experiments, CoRL 2027 plan. Status checked against code on 2026-12-14 |
 
 ## How to contribute research
 - **Add a paper:** `/add-paper <arxiv or url>` in any agent, or follow the steps in [papers.md](papers.md#adding-a-paper).

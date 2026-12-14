@@ -12,7 +12,8 @@ sources: [docs/embodied/architecture-assessment.md, docs/embodied/contracts.md, 
 
 ## DeskWorld (verified against ComputerXRobot @ 072aa58, 2026-12-14)
 - Primary embodied testbed, owner decision (ADR 0002). [src: docs/adr/0002-deskworld-is-the-primary-testbed.md · 2026-12-14] [check: docs/adr/0002-deskworld-is-the-primary-testbed.md contains "accepted"]
-- The repo never says "DeskWorld"; it is ComputerXRobot-Bench (`BENCHMARK_NAME`), version string 1.1.0 though code has 13 tasks and published tables are the 9-task v1.1 set. Cite the commit. [src: research/pure-research/deskworld-audit.md · 2026-12-14]
+- "DeskWorld" is the owner-confirmed new name for ComputerXRobot (2026-12-14), but the repo still says ComputerXRobot-Bench (`BENCHMARK_NAME`), version string 1.1.0 though code has 13 tasks and published tables are the 9-task v1.1 set. Cite the commit. [src: research/pure-research/deskworld-audit.md · 2026-12-14]
+- Robot computer use is not new: ROSWorld (P30, arXiv:2611.27467, Nov 2026) benchmarks a robot on a live OSWorld desktop. Never claim the benchmark idea as novel; claim memory, skills and safety on top. [src: research/papers.md · 2026-12-14] [check: research/papers.md contains "ROSWorld"]
 - APIs: `ComputerUseEnv.reset/step([dx,dy,dz,finger])/metrics()`; harness `Agent(env).reset(instruction, seed)/act(obs)` loaded as `<module>:<Class>`; Gymnasium wrapper lacks the hard tier. [src: deskworld-audit.md §1.3–1.4, §2.1 · 2026-12-14]
 - Tests: 89 passed on CPU (Python 3.13, unpinned latest deps) after installing Mesa EGL; without EGL one rendering test fails. [src: deskworld-audit.md §4 · 2026-12-14]
 - No PULSE link, no safety layer, no per-step experience log, no held-out template split, no cross-episode memory task. Ground truth (`is_success`, `ui_state`, expert action) must stay host-only. [src: deskworld-audit.md §3, §5 · 2026-12-14]

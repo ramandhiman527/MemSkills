@@ -118,7 +118,7 @@ The robotics pack also adds `ros2.md`, `hardware.md` and `sim-to-real.md` knowle
 - [x] Project templates: `AGENTS.md`, `CLAUDE.md`, `memory/`, `notes/`
 - [x] This repo uses its own memory (`memory/`)
 - [x] Research track: 15 verified seed papers, 7 falsifiable hypotheses, experiment protocol
-- [x] Embodied research and design (proposed direction): 14 verified papers (P16–P29), codebase and landscape studies, DeskWorld audit, architecture assessment, contracts, ADRs 0001–0002, hypotheses H8–H15, ten embodied subagents
+- [x] Embodied research and design (proposed direction): 15 verified papers (P16–P30), codebase and landscape studies, DeskWorld audit, architecture assessment, contracts, ADRs 0001–0002, hypotheses H8–H15, ten embodied subagents
 - [x] CI: skill/agent/memory validation, link check, shellcheck, installer smoke test, secret scan
 - [x] Prerequisite checker (`scripts/doctor.sh`)
 - [x] Eight memory types, each with a robustness mechanism; `memory/lint.py` in every project (Unreleased)
@@ -137,7 +137,7 @@ The robotics pack also adds `ros2.md`, `hardware.md` and `sim-to-real.md` knowle
 
 MemSkills is evolving into a portable, memory-driven intelligence and orchestration layer for embodied AI. A robot receives a task; MemSkills retrieves or develops a capability; **PULSE executes it safely**; the verified experience is stored, consolidated and reused across tasks and robots.
 
-- **Testbed: DeskWorld** ([ComputerXRobot](https://github.com/Anurag9Dhiman/ComputerXRobot)). A MuJoCo arm types and clicks on a physical keyboard and mouse to use a simulated desktop, and success is checked from the desktop's state. Among the 361 entries we surveyed in a public robotics-benchmark list, none has a robot using a computer. Every experiment and core component is designed against it ([deskworld.md](docs/embodied/deskworld.md), [ADR 0002](docs/adr/0002-deskworld-is-the-primary-testbed.md)).
+- **Testbed: DeskWorld** ([ComputerXRobot](https://github.com/Anurag9Dhiman/ComputerXRobot)). A MuJoCo arm types and clicks on a physical keyboard and mouse to use a simulated desktop, and success is checked from the desktop's state. Robot computer use is not new on its own: [ROSWorld](https://arxiv.org/abs/2611.27467) (Nov 2026) has a simulated robot drive a live desktop. What MemSkills targets on DeskWorld is memory across episodes, reusable skills and runtime safety, which ROSWorld's abstract does not cover. Every experiment and core component is designed against it ([deskworld.md](docs/embodied/deskworld.md), [ADR 0002](docs/adr/0002-deskworld-is-the-primary-testbed.md)).
 - **Routing:** cheapest tier the evidence supports: known skill → retrieve and adapt → compose → explore in simulation → escalate to a stronger model, simulation or a human.
 - **Skills and memory:** versioned `SkillSpec`s with evidence and human-approved promotion; episodic, semantic, procedural and a new spatial memory type.
 - **Experience layer:** every PULSE step (including denials) captured as a verifiable record, then consolidated offline.
@@ -165,7 +165,7 @@ Details, exit criteria and what to focus on next: **[ROADMAP.md](ROADMAP.md)** �
 
 Tracks, memory first: **MEM** memory architecture · **ORC** multi-agent orchestration · **SELF** self-improving loops · **EMB/SAFE** embodied experience and skills, with physical safety (proposed).
 - [research/README.md](research/README.md): research questions and method
-- [research/papers.md](research/papers.md): bibliography (29 papers, each verified; P16–P21 are the embodied reference papers) · [references.bib](research/references.bib) · [pure-research/](research/pure-research/README.md)
+- [research/papers.md](research/papers.md): bibliography (30 papers, each verified; P16–P21 are the embodied reference papers) · [references.bib](research/references.bib) · [pure-research/](research/pure-research/README.md)
 - [research/hypotheses.md](research/hypotheses.md): H1–H15
 - [research/experiments/](research/experiments/README.md): protocol and planned experiments
 
