@@ -1,0 +1,30 @@
+{
+  "name": "memskills",
+  "version": "0.2.0-dev.0",
+  "description": "CLI for MemSkills: check, index and lint a repo's agent memory",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "memskills": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ramandhiman527/MemSkills.git",
+    "directory": "cli"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2"
+  }
+}

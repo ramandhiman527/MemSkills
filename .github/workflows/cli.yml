@@ -1,0 +1,36 @@
+name: cli
+
+on:
+  pull_request:
+    paths: ["cli/**", "memory/**", "templates/project/**", ".github/workflows/cli.yml"]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: cli/package-lock.json
+
+      - run: npm ci
+
+      - name: Build and test (includes parity with memory/lint.py when present)
+        run: npm test
+
+      - name: Lint this repo's memory with the CLI
+        run: |
+          node dist/src/cli.js lint --root ..
+          node dist/src/cli.js index --check --root ..
+          node dist/src/cli.js doctor --no-tools --root ..
