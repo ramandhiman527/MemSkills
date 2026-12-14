@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- `cli/`: first version of the TypeScript `memskills` CLI with `doctor`, `index` and `lint`. `lint` is a port of `memory/lint.py` with a parity test; `index` rebuilds `memory/INDEX.md`. New `cli` CI workflow. Not on npm yet.
 - **Memory Model v0.2: eight memory types**, each with a mechanism that keeps it honest (`docs/memory-architecture.md`):
   - working (`notes/now.md`)
   - session (`notes/sessions/`, git-ignored)
