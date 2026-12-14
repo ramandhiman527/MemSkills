@@ -14,7 +14,9 @@ argument-hint: "[scenario, launch file or package to test]"
 ## 1. Load what we know
 - Read `memory/knowledge/ros2.md`: workspace root, build command, launch command, key nodes, topics and their expected rates.
 - Read `memory/knowledge/sim-to-real.md`: known gaps between this sim and the real robot.
+- Read the "Model mix-ups" in `ros2.md` and `corrections.md`: don't reach for ROS 1 commands.
 - A launch command or topic list is missing? Ask the user once, then write the answer into `ros2.md` with a `[src: …]`, so nobody has to ask again.
+- Working memory: set `target: sim` in `notes/now.md`. If it names a real robot, stop: this skill is sim only.
 
 ## 2. Build
 ```bash
@@ -41,6 +43,8 @@ Run it as a background job so the session never blocks. Wait the startup time fr
 
 Anything missing, silent or slow is the finding. Report it before going further.
 
+Log every command and result as you go, one line each, in today's `notes/sessions/` log: `- <HH:MM> [cmd] ros2 launch … → nodes 6/6, /scan 9.8 Hz`. That's what `remember` turns into the episode.
+
 ## 5. Run the scenario
 - **A scenario was given:** run it (launch argument, script or test, as described in `ros2.md`).
 - **Tests:** `colcon test --packages-select <pkg>`, then `colcon test-result --all --verbose`.
@@ -66,7 +70,8 @@ Risk:    <what passed here but may not hold on the real robot, from sim-to-real.
 ## 8. Remember
 - A new sim quirk, or a rate that differs from `ros2.md`: update the knowledge file with `[src: notes/sim/<slug>.log · <date>]`.
 - Something that passes in sim but is a known gap on hardware: add it to `sim-to-real.md`.
-- A session worth keeping: run `remember`.
+- A session worth keeping: run `remember`, with `env: sim` (or `both`, if a human also ran it on the robot).
+- Things to re-test on hardware → `notes/followups.md` with an owner (a human) and a trigger.
 
 ## Sources
 ROS 2 Jazzy docs: [colcon](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html) · [launch](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Creating-Launch-Files.html) · [nodes](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html) · [topics](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html) · [bags](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html) · [testing](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Testing/CLI.html)

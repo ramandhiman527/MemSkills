@@ -4,12 +4,26 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 ### Added
+- **Memory Model v0.2: eight memory types**, each with a mechanism that keeps it honest (`docs/memory-architecture.md`):
+  - working (`notes/now.md`)
+  - session (`notes/sessions/`, git-ignored)
+  - episodic (sections, `env:`/`robot:`)
+  - semantic (self-checking `[check: …]` facts)
+  - procedural (`[safety]` rules agents can only tighten)
+  - prospective (`notes/followups.md` with `when:`/`changed:` triggers)
+  - parametric (`memory/knowledge/corrections.md`)
+  - cache (`memory/.cache/`, derived only)
+- **`memory/lint.py`**, installed into every project (Python 3, stdlib only): checks all memory types; `--due` lists what to pick up at session start. `scripts/validate.py` uses the same checker, so the rules live in one place. 23 unit tests in `scripts/test_memory_lint.py`, run in CI.
+- **Claude Code memory hooks** (`.claude/hooks/memory.sh`): `SessionStart` shows active working memory, due follow-ups and session logs not yet distilled, including after compaction; `PreCompact` keeps `notes/now.md` in the summary; `SessionEnd` logs how the session ended. Other agents follow the same steps from `AGENTS.md`.
+- Robotics pack covers every memory type: `target:` in working memory, `[hw]` session lines, `env:` on episodes, `[check: config/…]` hardware limits, `[safety]` rules, calibration follow-ups, ROS 1 → ROS 2 "model mix-ups".
+- `ruff.toml` (line length 100), so the format hook matches the code style.
 - **Packs**: opt-in, domain-specific skills and memory templates in `templates/packs/<name>/`, installed with `install.sh --project <path> --pack <name>`. A pack adds skills, knowledge templates (also listed in `memory/INDEX.md`), an `AGENTS.md` section and `.gitignore` lines, and never overwrites a file. `validate.py` checks pack skills like core skills.
 - **Robotics pack**: the `launch-sim` skill (build a ROS 2 workspace, launch the sim, health-check nodes and topic rates, run a scenario, record a bag, report), the `ros2.md`, `hardware.md` and `sim-to-real.md` knowledge templates, and robotics rules for `AGENTS.md`. Commands checked against the ROS 2 Jazzy docs.
 - `scripts/validate.py` checks that `memory/INDEX.md` matches the memory files: every knowledge file and the latest 15 episodes are listed, and the Stats counts are right. It also checks that `type` matches the folder, `verified` is a real date, and episodes are named `YYYY-MM-DD-<slug>.md`. Knowledge older than 60 days and an INDEX over 60 lines are warnings.
 
 ### Changed
 - `remember` now also bumps the Stats line in `memory/INDEX.md`.
+- `recall`, `remember`, `consolidate` and `update-rules` cover the new memory types. The project `AGENTS.md` Memory section now spells out the loop for every agent.
 
 ### Decided
 - `memskills` CLI (Phase 2) will be written in TypeScript.

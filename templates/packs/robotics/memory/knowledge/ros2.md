@@ -30,3 +30,9 @@ Used by `launch-sim`. Keep every line checkable; end each fact with `[src: <file
 
 ## Frames and conventions
 - <base frame, odom frame, map frame; units and axis conventions>
+
+## Model mix-ups (parametric corrections)
+Models often carry ROS 1 habits into ROS 2. Correct them here. Project-wide corrections go in `corrections.md`.
+- Models reach for `catkin_make` / `catkin build`. ROS 2 builds with `colcon`, "an iteration on the ROS build tools catkin_make, catkin_make_isolated, catkin_tools and ament_tools". [src: https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html · 2026-11-29]
+- Models look for a `devel/` folder to source. colcon has no `devel` space; source `install/setup.bash`. [src: same page · 2026-11-29]
+- <Before using a flag a model suggests, check `ros2 <verb> --help` on our distro, and record each mistake here.>

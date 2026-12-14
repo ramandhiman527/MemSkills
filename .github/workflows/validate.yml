@@ -26,10 +26,13 @@ jobs:
       - name: Validate skills, agents, links, memory
         run: python3 scripts/validate.py
 
+      - name: Memory lint unit tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+
       - name: Shell syntax + shellcheck
         run: |
-          bash -n install.sh scripts/doctor.sh .claude/hooks/format.sh
-          shellcheck -S warning install.sh scripts/doctor.sh .claude/hooks/format.sh
+          bash -n install.sh scripts/doctor.sh .claude/hooks/format.sh .claude/hooks/memory.sh
+          shellcheck -S warning install.sh scripts/doctor.sh .claude/hooks/format.sh .claude/hooks/memory.sh
 
       - name: Installer smoke test (all agents)
         run: |
@@ -42,6 +45,19 @@ jobs:
           test -f /tmp/proj/.agents/rules/memskills.md
           test ! -e /tmp/proj/.agents/skills/add-paper
           ./install.sh --project /tmp/proj --agents all | grep -q "skip"
+          python3 /tmp/proj/memory/lint.py
+          grep -qxF "notes/sessions/*" /tmp/proj/.gitignore
+
+      - name: Memory hooks smoke test
+        run: |
+          cd /tmp/proj
+          export CLAUDE_PROJECT_DIR=/tmp/proj
+          sed -i -e 's/^status: idle /status: active /' -e "s/^updated: .*/updated: $(date '+%Y-%m-%d %H:%M')/" notes/now.md
+          echo '{}' | .claude/hooks/memory.sh start | grep -q "WORKING MEMORY"
+          echo '{"trigger":"auto"}' | .claude/hooks/memory.sh precompact | grep -q "notes/now.md"
+          echo '{"reason":"other"}' | .claude/hooks/memory.sh end
+          grep -q "\[end\] other" notes/sessions/*.md
+          python3 memory/lint.py --due | grep -q "WORKING MEMORY"
 
       - name: Installer smoke test (robotics pack)
         run: |
@@ -50,7 +66,8 @@ jobs:
           test -f /tmp/robot/.claude/skills/launch-sim/SKILL.md
           test -f /tmp/robot/memory/knowledge/sim-to-real.md
           grep -q "](knowledge/ros2.md)" /tmp/robot/memory/INDEX.md
-          grep -q "^3 knowledge files" /tmp/robot/memory/INDEX.md
+          grep -q "^4 knowledge files" /tmp/robot/memory/INDEX.md   # corrections.md + 3 from the pack
+          python3 /tmp/robot/memory/lint.py                          # templates: warnings only, no errors
           grep -qxF "## Robotics (MemSkills robotics pack)" /tmp/robot/AGENTS.md
           grep -qxF "notes/sim/" /tmp/robot/.gitignore
           cp /tmp/robot/AGENTS.md /tmp/robot-agents.md
